@@ -1,0 +1,53 @@
+services:
+  backend:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file: .env
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://mnhaxfh:conchohoi0@db:5432/telehealth_ai_db
+      - POSTGRES_HOST=db
+      - FIREBASE_CREDENTIALS_PATH=/app/secrets/firebase-service-account.json
+    depends_on:
+      - db
+    volumes:
+      - ./app:/app/app
+      - ./secrets/firebase-service-account.json:/app/secrets/firebase-service-account.json:ro
+
+  db:
+    image: postgres:16
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "${POSTGRES_PORT}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  minio:
+      image: minio/minio:latest
+      command: server /data --console-address ":9001"
+      environment:
+        MINIO_ROOT_USER: ${MINIO_ACCESS_KEY}
+        MINIO_ROOT_PASSWORD: ${MINIO_SECRET_KEY}
+      ports:
+        - "9000:9000"
+        - "9001:9001"
+      volumes:
+        - minio_data:/data
+
+  livekit:
+    image: livekit/livekit-server:latest
+    command: --dev --bind 0.0.0.0 --node-ip 127.0.0.1
+    environment:
+      LIVEKIT_KEYS: "${LIVEKIT_API_KEY}: ${LIVEKIT_API_SECRET}"
+    ports:
+      - "7880:7880"
+      - "7881:7881"
+      - "55100-55200:55100-55200/udp"
+
+volumes:
+  pgdata:
+  minio_data:

@@ -1,0 +1,47 @@
+from pydantic_settings import BaseSettings
+
+class Settings(BaseSettings):
+    APP_NAME: str = "Telehealth AI Backend"
+    APP_ENV: str = "development"
+    DEBUG: bool = False
+    API_V1_PREFIX: str = "/api/v1"
+
+    # Postgres
+    POSTGRES_USER: str = ""
+    POSTGRES_PASSWORD: str = ""
+    POSTGRES_DB: str = ""
+    POSTGRES_HOST: str = "localhost"
+    POSTGRES_PORT: int = 5432
+
+    DATABASE_URL: str
+
+    SECRET_KEY: str
+    ALGORITHM: str = "HS256"
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
+
+    # Llama / Ollama
+    LLAMA_API_URL: str = "http://localhost:11434/api/chat"
+    LLAMA_MODEL: str = "llama3.2"
+    LLAMA_TIMEOUT_SECONDS: int = 120
+
+    # MinIO
+    MINIO_ENDPOINT: str = "localhost:9000"
+    MINIO_ACCESS_KEY: str = "minioadmin"
+    MINIO_SECRET_KEY: str = "minioadmin"
+    MINIO_BUCKET: str = "medical-images"
+    MINIO_BUCKET_MEDICAL_IMAGES: str = "medical-images"
+    MINIO_USE_SSL: bool = False
+    MINIO_PUBLIC_URL: str = "http://localhost:9000"
+
+    # LiveKit
+    LIVEKIT_URL: str = "ws://localhost:7880"
+    LIVEKIT_API_KEY: str = "devkey"
+    LIVEKIT_API_SECRET: str = "devsecret_doi_thanh_chuoi_dai_it_nhat_32_ky_tu"
+
+    # Firebase
+    FIREBASE_CREDENTIALS_PATH: str = "/app/secrets/firebase-service-account.json"
+
+    class Config:
+        env_file = ".env"
+
+settings = Settings()

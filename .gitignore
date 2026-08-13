@@ -1,0 +1,7 @@
+# Python (Backend)
+backend/venv/
+backend/.env
+
+# Node.js (Frontend)
+frontend/node_modules/
+.vscode/
