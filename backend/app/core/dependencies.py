@@ -12,7 +12,7 @@ from app.services.auth_service import AuthService
 from app.models.user import UserRole
 
 oauth2_scheme = OAuth2PasswordBearer(
-    tokenUrl="/auth/login"
+    tokenUrl=f"{settings.API_V1_PREFIX}/auth/login"
 )
 
 

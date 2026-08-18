@@ -1,3 +1,4 @@
+from app.core.dependencies import get_current_user
 from fastapi import APIRouter, Depends, HTTPException, UploadFile, File, Form
 from fastapi.responses import StreamingResponse
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -87,3 +88,14 @@ async def upload_image(
     return await service.upload_and_analyze(
         current_user.id, twin_id, content, file.content_type, chat_session_id
     )
+
+@router.post("/session/{session_id}/extract", response_model=MedicalRecordOut, status_code=201)
+async def extract_triage(
+    session_id: str,
+    current_user = Depends(require_role(UserRole.patient)),
+    service: AIService = Depends(get_ai_service),
+):
+    record, metadata = await service.extract_triage(session_id, current_user.id)
+    return record
+
+

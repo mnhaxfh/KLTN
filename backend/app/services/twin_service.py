@@ -33,6 +33,7 @@ class TwinService:
         return [
             TwinPublicOut(
                 id=twin.id,
+                doctor_id=twin.doctor_id,
                 twin_name=twin.twin_name,
                 doctor_full_name=doctor.full_name,
                 specialty=doctor.specialty,

@@ -37,3 +37,13 @@ class DiagnoseRequest(BaseModel):
     appointment_id: UUID
     diagnosis: str
     prescription: str | None = None
+
+class DoctorAdminOut(BaseModel):
+    doctor_id: UUID
+    full_name: str
+    specialty: str
+    experience_years: int | None
+    approval_status: str
+    created_at: datetime
+    class Config:
+        from_attributes = True

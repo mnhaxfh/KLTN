@@ -19,3 +19,15 @@ export type {
   ChatMessageOut,
   MessageAttachmentOut,
 } from "./chatApi";
+export { createMedicalApi } from "./medicalApi";
+export type {
+  MedicalRecordOut,
+  MedicalRecordSummaryOut,
+  MedicalRecordDetailOut,
+} from "./medicalApi";
+export { createAppointmentApi } from "./appointmentApi";
+export type { AppointmentOut, AppointmentCreate } from "./appointmentApi";
+export { connectAppointmentSocket } from "./appointmentSocket";
+export { createDoctorApi } from "./doctorApi";
+export { createAdminApi } from "./adminApi";
+export { createVideoApi } from "./videoApi";

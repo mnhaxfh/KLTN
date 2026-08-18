@@ -1,14 +1,42 @@
 import { useEffect } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
-import { useAuthStore } from "@app/api-client";
+import { useQueryClient } from "@tanstack/react-query";
+import { useAuthStore, connectAppointmentSocket } from "@app/api-client";
 import { RequireAuth } from "@app/ui";
+import AppLayout from "./layouts/AppLayout";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
-import DashboardPage from "./pages/DashboardPage";
 import PendingApprovalPage from "./pages/PendingApprovalPage";
+import DoctorDashboardPage from "./pages/DoctorDashboardPage";
+import AppointmentRequestsPage from "./pages/AppointmentRequestsPage";
+import DoctorApprovalPage from "./pages/DoctorApprovalPage";
+import PatientDetailPage from "./pages/PatientDetailPage";
+import VideoCallPage from "./pages/VideoCallPage";
+
+function RequireApprovedDoctor({ children }: { children: React.ReactNode }) {
+  const user = useAuthStore((s) => s.user);
+
+  if (user?.role === "doctor" && user?.approval_status !== "approved") {
+    return <PendingApprovalPage />;
+  }
+
+  return <>{children}</>;
+}
 
 function App() {
+  const queryClient = useQueryClient();
   const hydrate = useAuthStore((s) => s.hydrate);
+  const user = useAuthStore((s) => s.user);
+
+  // Kết nối WebSocket cho real-time appointment updates (cho cả doctor và admin)
+  useEffect(() => {
+    const socket = connectAppointmentSocket(import.meta.env.VITE_WS_BASE_URL, (data) => {
+      if (data.event.startsWith("appointment_") || data.event === "new_appointment") {
+        queryClient.invalidateQueries({ queryKey: ["appointments"] });
+      }
+    });
+    return () => socket.close();
+  }, [queryClient]);
 
   useEffect(() => {
     hydrate();
@@ -16,28 +44,83 @@ function App() {
 
   return (
     <Routes>
-      <Route path="/" element={<Navigate to="/dashboard" replace />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
-      {/* Trang chờ duyệt — chỉ cần đăng nhập, không cần approved */}
+
+      {/* Protected routes wrapped in AppLayout */}
       <Route
-        path="/pending-approval"
         element={
-          <RequireAuth allowedRoles={["doctor", "admin"]}>
-            <PendingApprovalPage />
+          <RequireAuth allowedRoles={["doctor", "admin", "super_admin"]}>
+            <AppLayout />
           </RequireAuth>
         }
-      />
-      {/* Dashboard — doctor phải approved, admin luôn vào được */}
+      >
+        <Route
+          path="/doctor/dashboard"
+          element={
+            <RequireApprovedDoctor>
+              <DoctorDashboardPage />
+            </RequireApprovedDoctor>
+          }
+        />
+        <Route
+          path="/appointments"
+          element={
+            <RequireApprovedDoctor>
+              <AppointmentRequestsPage />
+            </RequireApprovedDoctor>
+          }
+        />
+        <Route
+          path="/doctor/patients/:patientId"
+          element={
+            <RequireApprovedDoctor>
+              <PatientDetailPage />
+            </RequireApprovedDoctor>
+          }
+        />
+        <Route
+          path="/call/:appointmentId"
+          element={
+            <RequireApprovedDoctor>
+              <VideoCallPage />
+            </RequireApprovedDoctor>
+          }
+        />
+        <Route path="/admin/doctors" element={<DoctorApprovalPage />} />
+      </Route>
+
+      {/* Redirect /dashboard to appropriate route */}
       <Route
         path="/dashboard"
         element={
-          <RequireAuth allowedRoles={["doctor", "admin"]} requireApproved={true}>
-            <DashboardPage />
-          </RequireAuth>
+          user?.role === "admin" || user?.role === "super_admin" ? (
+            <Navigate to="/admin/doctors" replace />
+          ) : (
+            <Navigate to="/doctor/dashboard" replace />
+          )
         }
       />
-      <Route path="*" element={<Navigate to="/login" replace />} />
+
+      {/* Default root redirect */}
+      <Route
+        path="/"
+        element={
+          user ? (
+            user.role === "doctor" ? (
+              <Navigate to="/doctor/dashboard" replace />
+            ) : user.role === "admin" || user.role === "super_admin" ? (
+              <Navigate to="/admin/doctors" replace />
+            ) : (
+              <Navigate to="/login" replace />
+            )
+          ) : (
+            <Navigate to="/login" replace />
+          )
+        }
+      />
+
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }

@@ -1,3 +1,4 @@
+from datetime import datetime, timezone, timedelta
 from fastapi import HTTPException, status
 from app.repositories.appointment_repository import AppointmentRepository
 
@@ -16,6 +17,17 @@ class AppointmentService:
 
     async def create(self, patient_id, data: dict):
         chat_session_id = data.get("chat_session_id")
+        if not chat_session_id:
+            data.pop("chat_session_id", None)
+            chat_session_id = None
+
+        scheduled_at = data.get("scheduled_at")
+        if scheduled_at:
+            if scheduled_at.tzinfo is None:
+                scheduled_at = scheduled_at.replace(tzinfo=timezone.utc)
+            if scheduled_at < datetime.now(timezone.utc) - timedelta(minutes=5):
+                raise HTTPException(status.HTTP_400_BAD_REQUEST, "Thời gian khám phải ở tương lai.")
+
         twin_id = None
         if chat_session_id and self.chat_repo:
             session = await self.chat_repo.get_session(chat_session_id)

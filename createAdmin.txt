@@ -9,3 +9,7 @@ RETURNING id;
 -- Lấy id vừa trả về, điền vào dưới
 INSERT INTO admins (admin_id, full_name)
 VALUES ('<id_vừa_lấy>', 'Super Admin');
+
+
+pnpm --filter doctor-admin-app dev  
+pnpm --filter patient-app add livekit-client

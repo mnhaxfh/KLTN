@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from app.middleware.logging import LoggingMiddleware
 from app.core.config import settings
 from app.api.auth import router as auth_router
@@ -16,30 +17,38 @@ from app.api import notification
 from app.utils.firebase_client import init_firebase
 
 app = FastAPI(title=settings.APP_NAME)
-app.add_middleware(LoggingMiddleware)
 
-app.include_router(auth_router)
-app.include_router(patient_router)
-app.include_router(ai_router)
-app.include_router(twin_router)
-app.include_router(appointment.router, prefix=settings.API_V1_PREFIX)
-app.include_router(doctor_router)
-app.include_router(admin_router)
-app.include_router(ws_router)
-app.include_router(notif_ws_router)
-app.include_router(medical_record.router, prefix=settings.API_V1_PREFIX)
-app.include_router(video.router, prefix=settings.API_V1_PREFIX)
-app.include_router(notification.router, prefix=settings.API_V1_PREFIX)
-
-from fastapi.middleware.cors import CORSMiddleware
-
+# Đặt CORSMiddleware lên đầu trước khi include routers để xử lý đúng Preflight OPTIONS
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://localhost:5174"],  # 2 app dev server
+    allow_origins=[
+        "http://localhost:5173",
+        "http://localhost:5174",
+        "http://127.0.0.1:5173",
+        "http://127.0.0.1:5174",
+        "*",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+app.add_middleware(LoggingMiddleware)
+
+# Mount TOÀN BỘ HTTP routers dưới prefix /api/v1
+app.include_router(auth_router, prefix=settings.API_V1_PREFIX)
+app.include_router(patient_router, prefix=settings.API_V1_PREFIX)
+app.include_router(ai_router, prefix=settings.API_V1_PREFIX)
+app.include_router(twin_router, prefix=settings.API_V1_PREFIX)
+app.include_router(appointment.router, prefix=settings.API_V1_PREFIX)
+app.include_router(doctor_router, prefix=settings.API_V1_PREFIX)
+app.include_router(admin_router, prefix=settings.API_V1_PREFIX)
+app.include_router(medical_record.router, prefix=settings.API_V1_PREFIX)
+app.include_router(video.router, prefix=settings.API_V1_PREFIX)
+app.include_router(notification.router, prefix=settings.API_V1_PREFIX)
+
+# WebSocket routes (không có prefix HTTP)
+app.include_router(ws_router)
+app.include_router(notif_ws_router)
 
 @app.on_event("startup")
 async def startup():

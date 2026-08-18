@@ -1,53 +1,70 @@
 // apps/patient-app/src/layouts/AppLayout.tsx
-import { Link, Outlet, useNavigate } from "react-router-dom";
+import { Link, Outlet, useNavigate, useLocation } from "react-router-dom";
 import { useAuthStore } from "@app/api-client";
+import { useAppointmentSocket } from "../hooks/useAppointmentSocket";
 
 export default function AppLayout() {
   const { user, logout } = useAuthStore();
   const navigate = useNavigate();
+  const location = useLocation();
+
+  // Kết nối WebSocket cho real-time appointment updates
+  useAppointmentSocket();
 
   const handleLogout = () => {
     logout();
     navigate("/login", { replace: true });
   };
 
+  const isActive = (path: string) => location.pathname === path;
+
+  const NAV_ITEMS = [
+    { path: "/dashboard", label: "📊 Dashboard" },
+    { path: "/appointments", label: "📅 Lịch khám của tôi" },
+    { path: "/book", label: "➕ Đặt lịch khám" },
+    { path: "/analyze", label: "🖼️ Phân tích ảnh" },
+    { path: "/chat", label: "💬 Chat AI" },
+    { path: "/profile", label: "👤 Hồ sơ" },
+  ];
+
   return (
-    <div className="min-h-screen bg-gray-50">
-      <nav className="bg-white border-b px-6 py-3 flex justify-between items-center shadow-sm">
-        <div className="flex gap-6">
-          <Link
-            to="/dashboard"
-            className="text-sm font-medium text-gray-700 hover:text-primary transition-colors"
-          >
-            Dashboard
+    <div className="min-h-screen bg-gray-50 flex flex-col">
+      <nav className="bg-white border-b px-6 py-3 flex justify-between items-center shadow-sm sticky top-0 z-50">
+        <div className="flex items-center gap-6">
+          <Link to="/dashboard" className="font-semibold text-lg text-blue-600 flex items-center gap-2">
+            🏥 Telehealth Patient
           </Link>
-          <Link
-            to="/profile"
-            className="text-sm font-medium text-gray-700 hover:text-primary transition-colors"
-          >
-            Hồ sơ của tôi
-          </Link>
-          <Link
-            to="/chat"
-            className="text-sm font-medium text-gray-700 hover:text-primary transition-colors"
-          >
-            Chat AI
-          </Link>
+          <div className="flex items-center gap-4">
+            {NAV_ITEMS.map((item) => (
+              <Link
+                key={item.path}
+                to={item.path}
+                className={`text-sm font-medium transition-colors ${
+                  isActive(item.path)
+                    ? "text-blue-600 font-semibold border-b-2 border-blue-600 pb-0.5"
+                    : "text-gray-700 hover:text-blue-600"
+                }`}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
         </div>
+
         <div className="flex items-center gap-4">
-          <span className="text-sm text-gray-600 font-medium">
+          <span className="text-sm text-gray-700 font-medium">
             {user?.full_name ?? user?.email}
           </span>
           <button
             onClick={handleLogout}
-            className="text-sm text-red-500 hover:text-red-700 font-medium transition-colors"
+            className="text-sm bg-gray-100 hover:bg-red-50 text-gray-700 hover:text-red-600 px-3 py-1.5 rounded-md font-medium transition-colors border"
           >
             Đăng xuất
           </button>
         </div>
       </nav>
 
-      <main className="p-6">
+      <main className="flex-1 p-6 max-w-5xl w-full mx-auto">
         <Outlet />
       </main>
     </div>

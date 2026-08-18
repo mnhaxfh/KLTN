@@ -33,11 +33,10 @@ export default function LoginPage() {
       const user = await authApi.me();
       setAuth(user, token.access_token);
 
-      if (user.role === "admin") {
-        navigate("/dashboard");
+      if (user.role === "admin" || user.role === "super_admin") {
+        navigate("/admin/doctors");
       } else if (user.role === "doctor") {
-        // Luôn đi /dashboard — RequireAuth sẽ redirect tự động nếu chưa approved
-        navigate("/dashboard");
+        navigate("/doctor/dashboard");
       } else {
         navigate("/pending-approval");
       }

@@ -22,3 +22,10 @@ class DoctorRepository:
         await self.db.commit()
         await self.db.refresh(doctor)
         return doctor
+
+    async def list_all(self, approval_status: str | None = None) -> list[Doctor]:
+        stmt = select(Doctor)
+        if approval_status:
+            stmt = stmt.where(Doctor.approval_status == approval_status)
+        result = await self.db.execute(stmt.order_by(Doctor.created_at.desc()))
+        return result.scalars().all()

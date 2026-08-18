@@ -9,7 +9,11 @@ from app.core.config import settings
 
 
 def _http_url() -> str:
-    return settings.LIVEKIT_URL.replace("ws://", "http://").replace("wss://", "https://")
+    import os
+    url = settings.LIVEKIT_URL.replace("ws://", "http://").replace("wss://", "https://")
+    if os.path.exists("/.dockerenv"):
+        url = url.replace("localhost", "livekit")
+    return url
 
 
 async def ensure_room(room_name: str):
@@ -27,7 +31,7 @@ def generate_token(room_name: str, identity: str, display_name: str) -> str:
         AccessToken(settings.LIVEKIT_API_KEY, settings.LIVEKIT_API_SECRET)
         .with_identity(identity)
         .with_name(display_name)
-        .with_grants(VideoGrants(room_join=True, room=room_name))
+        .with_grants(VideoGrants(room_join=True, room=room_name, can_publish=True, can_subscribe=True))
     )
     return token.to_jwt()
 

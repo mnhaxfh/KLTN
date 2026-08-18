@@ -3,12 +3,17 @@ import { Routes, Route, Navigate } from "react-router-dom";
 import { useAuthStore } from "@app/api-client";
 import { RequireAuth } from "@app/ui";
 import AppLayout from "./layouts/AppLayout";
+import ChatLayout from "./layouts/ChatLayout";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
 import DashboardPage from "./pages/DashboardPage";
 import ProfilePage from "./pages/ProfilePage";
 import TwinSelectPage from "./pages/TwinSelectPage";
 import ChatPage from "./pages/ChatPage";
+import ImageAnalysisPage from "./pages/ImageAnalysisPage";
+import BookAppointmentPage from "./pages/BookAppointmentPage";
+import MyAppointmentsPage from "./pages/MyAppointmentsPage";
+import VideoCallPage from "./pages/VideoCallPage";
 
 function App() {
   const hydrate = useAuthStore((s) => s.hydrate);
@@ -23,7 +28,7 @@ function App() {
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
 
-      {/* Protected routes — bọc bởi AppLayout + RequireAuth */}
+      {/* Protected routes */}
       <Route
         element={
           <RequireAuth allowedRoles={["patient"]}>
@@ -33,11 +38,16 @@ function App() {
       >
         <Route path="/dashboard" element={<DashboardPage />} />
         <Route path="/profile" element={<ProfilePage />} />
-        <Route path="/chat" element={<TwinSelectPage />} />
-        <Route path="/chat/:sessionId" element={<ChatPage />} />
+        <Route element={<ChatLayout />}>
+          <Route path="/chat" element={<TwinSelectPage />} />
+          <Route path="/chat/:sessionId" element={<ChatPage />} />
+        </Route>
+        <Route path="/analyze" element={<ImageAnalysisPage />} />
+        <Route path="/book" element={<BookAppointmentPage />} />
+        <Route path="/appointments" element={<MyAppointmentsPage />} />
+        <Route path="/call/:appointmentId" element={<VideoCallPage />} />
       </Route>
 
-      {/* Redirect gốc */}
       <Route path="/" element={<Navigate to="/dashboard" replace />} />
       <Route path="*" element={<Navigate to="/login" replace />} />
     </Routes>

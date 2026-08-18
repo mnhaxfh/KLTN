@@ -32,6 +32,7 @@ class TwinPrivateOut(BaseModel):
 class TwinPublicOut(BaseModel):
     """Trả cho bệnh nhân — KHÔNG có system_prompt/lora_adapter_path/rag_collection_name."""
     id: UUID
+    doctor_id: UUID
     twin_name: str
     doctor_full_name: str
     specialty: str

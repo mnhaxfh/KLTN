@@ -5,7 +5,7 @@ import { fetchEventSource } from "@microsoft/fetch-event-source";
 import { api } from "../api";
 import { createChatApi } from "@app/api-client";
 
-const chatApi = createChatApi(api);
+export const chatApi = createChatApi(api);
 
 // Extend ChatMessageOut với id vì backend đã thêm nhưng api.ts codegen cũ chưa update
 type ChatMessage = {
@@ -42,12 +42,19 @@ export function useSendMessage(sessionId: string) {
   const queryClient = useQueryClient();
   const [streamingText, setStreamingText] = useState("");
   const [isStreaming, setIsStreaming] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const send = useCallback(
     async (content: string, file?: File) => {
       setIsStreaming(true);
       setStreamingText("");
+      setErrorMessage(null);
       const token = localStorage.getItem("access_token");
+
+      // Invalidate history query after 150ms so user's message (saved before LLM stream) shows instantly
+      setTimeout(() => {
+        queryClient.invalidateQueries({ queryKey: ["chat", "history", sessionId] });
+      }, 150);
 
       try {
         await fetchEventSource(`${import.meta.env.VITE_API_BASE_URL}/ai/chat/message`, {
@@ -61,6 +68,7 @@ export function useSendMessage(sessionId: string) {
           async onmessage(ev) {
             if (ev.data === "[DONE]") {
               setIsStreaming(false);
+              setStreamingText("");
 
               // Attach file nếu có — lấy id message cuối từ history
               if (file) {
@@ -77,22 +85,26 @@ export function useSendMessage(sessionId: string) {
               queryClient.invalidateQueries({ queryKey: ["chat", "history", sessionId] });
               return;
             }
+
+            if (ev.data.startsWith("[Lỗi:")) {
+              setErrorMessage(ev.data);
+            }
             setStreamingText((prev) => prev + ev.data);
           },
 
           onerror(err) {
             setIsStreaming(false);
+            setErrorMessage("Không thể kết nối tới AI Server. Vui lòng kiểm tra lại dịch vụ Ollama/Kaggle.");
             throw err; // BẮT BUỘC throw — không thì fetchEventSource tự retry vô hạn
           },
         });
       } catch (error) {
         setIsStreaming(false);
-        setStreamingText("");
         console.error("Send message error:", error);
       }
     },
     [sessionId, queryClient]
   );
 
-  return { send, streamingText, isStreaming };
+  return { send, streamingText, isStreaming, errorMessage };
 }

@@ -22,7 +22,9 @@ class AppointmentRepository:
 
     async def list_for_user(self, user_id, role: str) -> list[Appointment]:
         column = Appointment.patient_id if role == "patient" else Appointment.doctor_id
-        result = await self.db.execute(select(Appointment).where(column == user_id))
+        result = await self.db.execute(
+            select(Appointment).where(column == user_id).order_by(Appointment.scheduled_at.desc())
+        )
         return result.scalars().all()
 
     async def update_status(self, appt: Appointment, status: str, cancel_reason: str | None = None) -> Appointment:

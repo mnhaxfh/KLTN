@@ -38,6 +38,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/auth/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Me
+         * @description Trả về thông tin user hiện tại kèm approval_status nếu là doctor.
+         */
+        get: operations["me_auth_me_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/patients/me": {
         parameters: {
             query?: never;
@@ -292,6 +312,23 @@ export interface paths {
         put?: never;
         /** Diagnose */
         post: operations["diagnose_doctor_diagnose_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/doctors": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Doctors */
+        get: operations["list_doctors_admin_doctors_get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -604,6 +641,11 @@ export interface components {
         };
         /** ChatMessageOut */
         ChatMessageOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
             /** Role */
             role: string;
             /** Content */
@@ -1065,6 +1107,8 @@ export interface components {
             role: string;
             /** Full Name */
             full_name?: string | null;
+            /** Approval Status */
+            approval_status?: string | null;
         };
         /** UserRegister */
         UserRegister: {
@@ -1082,6 +1126,64 @@ export interface components {
             role: "patient" | "doctor";
             /** Full Name */
             full_name: string;
+        };
+        /** DoctorAdminOut */
+        DoctorAdminOut: {
+            /**
+             * Doctor Id
+             * Format: uuid
+             */
+            doctor_id: string;
+            /** Full Name */
+            full_name: string;
+            /** Specialty */
+            specialty: string;
+            /** Experience Years */
+            experience_years?: number | null;
+            /** Approval Status */
+            approval_status: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
+        /** DoctorDashboardOut */
+        DoctorDashboardOut: {
+            /** Today Appointments */
+            today_appointments: number;
+            /** In Progress */
+            in_progress: number;
+            /** Completed Today */
+            completed_today: number;
+            /** Pending Patients */
+            pending_patients: number;
+        };
+        /** PatientSummaryOut */
+        PatientSummaryOut: {
+            /**
+             * Patient Id
+             * Format: uuid
+             */
+            patient_id: string;
+            /** Full Name */
+            full_name: string;
+            /** Date Of Birth */
+            date_of_birth?: string | null;
+            /** Gender */
+            gender?: string | null;
+            /** Blood Type */
+            blood_type?: string | null;
+            /** Medical History */
+            medical_history?: string | null;
+        };
+        /** PatientDetailOut */
+        PatientDetailOut: {
+            patient: components["schemas"]["PatientSummaryOut"];
+            /** Medical Records */
+            medical_records: components["schemas"]["MedicalRecordSummaryOut"][];
+            /** Appointment History */
+            appointment_history: Record<string, never>[];
         };
         /** ValidationError */
         ValidationError: {
@@ -1167,6 +1269,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    me_auth_me_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UserOut"];
                 };
             };
         };
@@ -1689,7 +1811,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": unknown;
+                    "application/json": components["schemas"]["DoctorDashboardOut"];
                 };
             };
         };
@@ -1711,7 +1833,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": unknown;
+                    "application/json": components["schemas"]["PatientDetailOut"];
                 };
             };
             /** @description Validation Error */
@@ -1744,7 +1866,38 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": unknown;
+                    "application/json": components["schemas"]["MedicalRecordOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_doctors_admin_doctors_get: {
+        parameters: {
+            query?: {
+                approval_status?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DoctorAdminOut"][];
                 };
             };
             /** @description Validation Error */

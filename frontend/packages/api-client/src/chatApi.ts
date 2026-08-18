@@ -16,6 +16,9 @@ export function createChatApi(api: AxiosInstance) {
     createSession: (twin_id: string): Promise<ChatSessionOut> =>
       api.post<ChatSessionOut>("/ai/chat/session", { twin_id }).then((r) => r.data),
 
+    extractTriage: (sessionId: string) =>
+      api.post(`/ai/chat/session/${sessionId}/extract`, {}).then((r) => r.data),
+
     getHistory: (sessionId: string): Promise<ChatHistoryOut> =>
       api.get<ChatHistoryOut>("/ai/chat/history", { params: { session_id: sessionId } }).then((r) => r.data),
 
