@@ -1,8 +1,9 @@
 // apps/doctor-admin-app/src/pages/PatientDetailPage.tsx
 import { useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import { usePatientDetail, useDiagnose } from "../hooks/useDoctor";
 import type { components } from "@app/types/api";
+
 
 type AppointmentOut = components["schemas"]["AppointmentOut"];
 type MedicalRecordSummaryOut = components["schemas"]["MedicalRecordSummaryOut"];
@@ -46,7 +47,7 @@ export default function PatientDetailPage() {
         <h2 className="font-medium mb-2">Bệnh án ({data!.medical_records.length})</h2>
         <div className="space-y-2">
           {data!.medical_records.map((r: MedicalRecordSummaryOut) => (
-            <div key={r.id} className="border rounded p-3 text-sm">
+            <Link key={r.id} to={`/medical-records/${r.id}`} className="block border rounded p-3 text-sm hover:bg-gray-50 transition-colors">
               <p className="text-gray-500">AI: {r.ai_diagnosis_text ?? "—"}</p>
               <p className="mt-1">
                 Bác sĩ:{" "}
@@ -56,7 +57,7 @@ export default function PatientDetailPage() {
                   <span className="text-yellow-600">Chưa có chẩn đoán chính thức</span>
                 )}
               </p>
-            </div>
+            </Link>
           ))}
         </div>
       </div>

@@ -27,4 +27,3 @@ export function createAppointmentApi(api: AxiosInstance) {
   };
 }
 
-export { connectAppointmentSocket } from "./appointmentSocket";

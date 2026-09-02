@@ -17,6 +17,13 @@ async def list_medical_records(current_user = Depends(get_current_user),
                                 service: MedicalRecordService = Depends(get_medical_record_service)):
     return await service.list_for_user(current_user)
 
+@router.get("/by-patient/{patient_id}", response_model=list[MedicalRecordDetailOut])
+async def list_by_patient(patient_id: str,
+                           current_user = Depends(get_current_user),
+                           service: MedicalRecordService = Depends(get_medical_record_service)):
+    """Doctor xem tất cả hồ sơ bệnh án của 1 bệnh nhân (dùng trong video call)."""
+    return await service.list_by_patient_for_doctor(patient_id, current_user)
+
 @router.get("/{record_id}", response_model=MedicalRecordDetailOut)
 async def get_medical_record(record_id, current_user = Depends(get_current_user),
                               service: MedicalRecordService = Depends(get_medical_record_service)):

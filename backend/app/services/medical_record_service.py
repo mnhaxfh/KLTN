@@ -12,6 +12,11 @@ class MedicalRecordService:
             return await self.repo.list_by_doctor(current_user.id)
         raise HTTPException(status.HTTP_403_FORBIDDEN, "Only patient or doctor can list medical records")
 
+    async def list_by_patient_for_doctor(self, patient_id, current_user):
+        if current_user.role.value != "doctor":
+            raise HTTPException(status.HTTP_403_FORBIDDEN, "Only doctor can access this endpoint")
+        return await self.repo.list_by_patient(patient_id)
+
     async def get_detail(self, record_id, current_user):
         record = await self.repo.get_by_id(record_id)
         if not record:

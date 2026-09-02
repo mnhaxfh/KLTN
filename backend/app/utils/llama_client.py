@@ -3,6 +3,11 @@ import json
 import asyncio
 from typing import AsyncGenerator
 from app.core.config import settings
+from app.utils.prompts import (
+    MAX_TRIAGE_QUESTIONS,
+    BOOKING_CTA_MESSAGE,
+    build_digital_twin_system_prompt,
+)
 
 VISION_JSON_INSTRUCTION = (
     "Phân tích hình ảnh y tế này. Trả lời DUY NHẤT bằng JSON hợp lệ, "
@@ -49,17 +54,33 @@ async def get_llama_api_url() -> str:
     return _RESOLVED_API_URL
 
 
+EXTRACTION_TRIGGER_MSG = (
+    "Hãy đọc toàn bộ hội thoại ở trên và trích xuất thông tin theo đúng schema JSON đã được"
+    " quy định trong system prompt. Chỉ trả về JSON, không thêm bất kỳ văn bản nào khác."
+)
+
+
 async def get_llama_completion_json(messages: list[dict], system_prompt: str) -> str:
+    # QUAN TRỌNG: nếu messages kết thúc bằng lượt "assistant" (vd câu bot vừa mời đặt
+    # lịch), một số chat template sinh ra ngay EOS (content rỗng, eval_count=1). Luôn
+    # phải kết thúc bằng 1 lượt "user" yêu cầu trích xuất rõ ràng thì model mới thực
+    # sự generate (xem test_chatbot.py:extract_json để đối chiếu).
+    full_messages = [{"role": "system", "content": system_prompt}, *messages]
+    if not full_messages or full_messages[-1]["role"] != "user":
+        full_messages.append({"role": "user", "content": EXTRACTION_TRIGGER_MSG})
+
     payload = {
         "model": settings.LLAMA_MODEL,
-        "messages": [{"role": "system", "content": system_prompt}, *messages],
+        "messages": full_messages,
         "stream": False,
+        "think": settings.LLAMA_EXTRACTION_THINK,
         "options": {"temperature": 0},
     }
     url = await get_llama_api_url()
-    response = await http_client.post(url, json=payload)
-    response.raise_for_status()
-    return response.json()["message"]["content"]
+    async with httpx.AsyncClient(timeout=settings.LLAMA_EXTRACTION_TIMEOUT_SECONDS) as client:
+        response = await client.post(url, json=payload)
+        response.raise_for_status()
+        return response.json()["message"]["content"]
         
 async def analyze_image(image_url: str, vision_analysis_style: str | None, base_model: str) -> dict:
     system_prompt = VISION_JSON_INSTRUCTION
@@ -96,11 +117,12 @@ async def stream_llama_response(
         "messages": messages,
         "stream": True,
         "options": {
-            "temperature": 0.2,      # <— Tăng lên 0.2 để bớt "cứng nhắc"
-            "top_p": 0.9,          # <— Giữ ổn định, không lan man
-            "num_predict": 1024,
-            "think": False    # <— Giới hạn token để tránh AI viết quá dài
-        }
+            "temperature": 0.3,      # Tăng nhẹ để linh hoạt hơn
+            "top_p": 0.85,           # Giữ ngắn gọn, tránh lan man
+            "num_predict": 80,       # GIỚI HẠN CỨ: tối đa 80 token (~50-60 từ tiếng Việt)
+            "stop": ["\n\n", "User:", "Bệnh nhân:"],  # Dừng khi xuống dòng 2 lần
+        },
+        "think": settings.LLAMA_CHAT_THINK
     }
     if lora_adapter:
         payload["lora_adapter"] = lora_adapter
@@ -148,3 +170,39 @@ async def stream_llama_response(
         yield "[Lỗi: AI server không phản hồi trong thời gian cho phép]"
     except httpx.HTTPStatusError as e:
         yield f"[Lỗi: AI server trả về HTTP {e.response.status_code}]"
+
+
+def _count_assistant_turns(history: list[dict]) -> int:
+    """Đếm số câu bot ĐÃ hỏi — dùng code đếm, không để model tự đếm trong đầu."""
+    return sum(1 for m in history if m.get("role") == "assistant")
+
+
+async def get_digital_twin_reply(
+    history: list[dict],
+    lora_adapter: str | None = None,
+) -> AsyncGenerator[str, None]:
+    """Luồng hội thoại triage (digital twin) với việc CHỐT đặt lịch do CODE quyết định,
+    không phụ thuộc việc model qwen3.5:2b có tuân thủ prompt hay không.
+
+    - Nếu bot đã hỏi đủ MAX_TRIAGE_QUESTIONS câu -> trả thẳng BOOKING_CTA_MESSAGE,
+      KHÔNG gọi model nữa. Điều này đảm bảo 100% các lần đều chuyển hướng đặt lịch
+      đúng lúc, không bị model lan man hoặc bị num_predict cắt cụt câu CTA giữa chừng.
+    - Nếu chưa đủ -> gọi model CHỈ để sinh 1 câu hỏi tiếp theo, với system prompt đã
+      được gắn rõ "đây là câu hỏi thứ mấy" để model không cần tự đếm.
+    """
+    question_index = _count_assistant_turns(history)
+
+    if question_index >= MAX_TRIAGE_QUESTIONS:
+        yield BOOKING_CTA_MESSAGE
+        return
+
+    system_prompt = build_digital_twin_system_prompt(question_index)
+
+    # Chỉ cần sinh 1 câu hỏi ngắn nên num_predict thấp là đủ và giảm hẳn rủi ro
+    # model "lan man" trước khi kịp hỏi (khác với chat tự do cần num_predict cao hơn).
+    async for chunk in stream_llama_response(
+        history=history,
+        system_prompt=system_prompt,
+        lora_adapter=lora_adapter,
+    ):
+        yield chunk

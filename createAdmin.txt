@@ -12,4 +12,4 @@ VALUES ('<id_vừa_lấy>', 'Super Admin');
 
 
 pnpm --filter doctor-admin-app dev  
-pnpm --filter patient-app add livekit-client
+pnpm --filter patient-app dev

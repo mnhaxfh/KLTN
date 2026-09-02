@@ -1,27 +1,39 @@
 // apps/patient-app/src/layouts/AppLayout.tsx
 import { Link, Outlet, useNavigate, useLocation } from "react-router-dom";
+import { NotificationBell } from "@app/ui";
 import { useAuthStore } from "@app/api-client";
-import { useAppointmentSocket } from "../hooks/useAppointmentSocket";
+import { useNotificationSocket } from "../hooks/useNotificationSocket";
+import { useNotifications, useMarkRead, useMarkAllRead } from "../hooks/useNotifications";
 
 export default function AppLayout() {
+  useNotificationSocket();
+
+  const { data: notifications = [] } = useNotifications();
+  const markRead = useMarkRead();
+  const markAllRead = useMarkAllRead();
   const { user, logout } = useAuthStore();
   const navigate = useNavigate();
   const location = useLocation();
 
-  // Kết nối WebSocket cho real-time appointment updates
-  useAppointmentSocket();
+  const handleItemClick = (n: { type: string | null; data: Record<string, unknown> | null }) => {
+    if (n.type === "APPOINTMENT" && n.data?.appointment_id) navigate("/appointments");
+  };
 
   const handleLogout = () => {
     logout();
     navigate("/login", { replace: true });
   };
 
-  const isActive = (path: string) => location.pathname === path;
+  const isActive = (path: string) =>
+    path === "/medical-records"
+      ? location.pathname.startsWith("/medical-records")
+      : location.pathname === path;
 
   const NAV_ITEMS = [
     { path: "/dashboard", label: "📊 Dashboard" },
     { path: "/appointments", label: "📅 Lịch khám của tôi" },
     { path: "/book", label: "➕ Đặt lịch khám" },
+    { path: "/medical-records", label: "🗂️ Bệnh án của tôi" },
     { path: "/analyze", label: "🖼️ Phân tích ảnh" },
     { path: "/chat", label: "💬 Chat AI" },
     { path: "/profile", label: "👤 Hồ sơ" },
@@ -52,6 +64,12 @@ export default function AppLayout() {
         </div>
 
         <div className="flex items-center gap-4">
+          <NotificationBell
+            notifications={notifications}
+            onMarkRead={(id) => markRead.mutate(id)}
+            onMarkAllRead={() => markAllRead.mutate()}
+            onItemClick={handleItemClick}
+          />
           <span className="text-sm text-gray-700 font-medium">
             {user?.full_name ?? user?.email}
           </span>

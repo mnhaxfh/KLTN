@@ -23,7 +23,10 @@ class Settings(BaseSettings):
     LLAMA_API_URL: str = "http://localhost:11434/api/chat"
     LLAMA_MODEL: str = "llama3.2"
     LLAMA_TIMEOUT_SECONDS: int = 120
-
+    LLAMA_EXTRACTION_TIMEOUT_SECONDS: int = 180
+    LLAMA_CHAT_THINK: bool = False
+    LLAMA_EXTRACTION_THINK: bool = False
+    USE_HARDCODED_SYSTEM_PROMPT: bool = False  # Test mode: dùng prompt từ prompts.py thay vì DB
     # MinIO
     MINIO_ENDPOINT: str = "localhost:9000"
     MINIO_ACCESS_KEY: str = "minioadmin"

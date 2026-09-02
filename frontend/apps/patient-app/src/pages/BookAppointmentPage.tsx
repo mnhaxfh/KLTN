@@ -4,14 +4,28 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { useTwins } from "../hooks/useChat";
 import { useCreateAppointment } from "../hooks/useAppointments";
 
+interface BookingState {
+  fromChat?: boolean;
+  twinId?: string;
+  chatSessionId?: string;
+  prefillReason?: string;
+  chiefComplaint?: string;
+  suggestedSpecialty?: string;
+  urgencyLevel?: string;
+  aiNote?: string;
+  medicalRecordId?: string;
+}
+
 export default function BookAppointmentPage() {
-  const location = useLocation() as { state?: { twinId?: string; chatSessionId?: string; prefillReason?: string } };
+  const location = useLocation() as { state?: BookingState };
+  const state = location.state;
   const navigate = useNavigate();
 
   const { data: twins, isLoading: isTwinsLoading } = useTwins();
-  const [twinId, setTwinId] = useState(location.state?.twinId ?? "");
+  const [twinId, setTwinId] = useState(state?.twinId ?? "");
   const [scheduledAt, setScheduledAt] = useState("");
-  const [reason, setReason] = useState(location.state?.prefillReason ?? "");
+  // Ưu tiên prefillReason (nếu có), fallback sang chiefComplaint từ AI extract
+  const [reason, setReason] = useState(state?.prefillReason ?? state?.chiefComplaint ?? "");
   const createAppointment = useCreateAppointment();
 
   // Tính giờ địa phương hiện tại theo format YYYY-MM-DDTHH:mm cho input datetime-local
@@ -31,7 +45,7 @@ export default function BookAppointmentPage() {
     createAppointment.mutate(
       {
         doctor_id: doctorId,
-        chat_session_id: location.state?.chatSessionId ? location.state.chatSessionId : undefined,
+        chat_session_id: state?.chatSessionId || undefined,
         scheduled_at: new Date(scheduledAt).toISOString(),
         duration_minutes: 30,
         reason: reason.trim() || undefined,
@@ -52,6 +66,25 @@ export default function BookAppointmentPage() {
 
   return (
     <div className="max-w-xl mx-auto space-y-6">
+      {/* Banner thông tin AI nếu đến từ chat */}
+      {state?.fromChat && state?.aiNote && (
+        <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 space-y-1">
+          <p className="text-sm font-semibold text-blue-800">🤖 Tóm tắt từ cuộc trò chuyện AI</p>
+          {state.suggestedSpecialty && (
+            <p className="text-sm text-blue-700">
+              <span className="font-medium">Chuyên khoa đề xuất:</span> {state.suggestedSpecialty}
+            </p>
+          )}
+          {state.urgencyLevel && (
+            <p className="text-sm text-blue-700">
+              <span className="font-medium">Mức độ:</span>{" "}
+              {state.urgencyLevel === "urgent" ? "🔴 Khẩn" : state.urgencyLevel === "soon" ? "🟡 Sớm" : "🟢 Bình thường"}
+            </p>
+          )}
+          <p className="text-xs text-blue-600 mt-1">{state.aiNote}</p>
+        </div>
+      )}
+
       <div className="bg-white border rounded-xl p-6 shadow-sm">
         <h1 className="text-2xl font-bold text-gray-900 mb-2">➕ Đặt lịch khám bệnh</h1>
         <p className="text-sm text-gray-500 mb-6">
@@ -69,7 +102,7 @@ export default function BookAppointmentPage() {
               <select
                 value={twinId}
                 onChange={(e) => setTwinId(e.target.value)}
-                disabled={Boolean(location.state?.twinId)}
+                disabled={Boolean(state?.twinId)}
                 required
                 className="w-full border border-gray-300 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"
               >

@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
-import { useAuthStore, connectAppointmentSocket } from "@app/api-client";
+import { useAuthStore, connectNotificationSocket } from "@app/api-client";
 import { RequireAuth } from "@app/ui";
 import AppLayout from "./layouts/AppLayout";
 import LoginPage from "./pages/LoginPage";
@@ -12,6 +12,8 @@ import AppointmentRequestsPage from "./pages/AppointmentRequestsPage";
 import DoctorApprovalPage from "./pages/DoctorApprovalPage";
 import PatientDetailPage from "./pages/PatientDetailPage";
 import VideoCallPage from "./pages/VideoCallPage";
+import MedicalRecordListPage from "./pages/MedicalRecordListPage";
+import MedicalRecordDetailPage from "./pages/MedicalRecordDetailPage";
 
 function RequireApprovedDoctor({ children }: { children: React.ReactNode }) {
   const user = useAuthStore((s) => s.user);
@@ -30,7 +32,7 @@ function App() {
 
   // Kết nối WebSocket cho real-time appointment updates (cho cả doctor và admin)
   useEffect(() => {
-    const socket = connectAppointmentSocket(import.meta.env.VITE_WS_BASE_URL, (data) => {
+    const socket = connectNotificationSocket(import.meta.env.VITE_WS_BASE_URL, (data) => {
       if (data.event.startsWith("appointment_") || data.event === "new_appointment") {
         queryClient.invalidateQueries({ queryKey: ["appointments"] });
       }
@@ -88,6 +90,22 @@ function App() {
           }
         />
         <Route path="/admin/doctors" element={<DoctorApprovalPage />} />
+        <Route
+          path="/medical-records"
+          element={
+            <RequireApprovedDoctor>
+              <MedicalRecordListPage />
+            </RequireApprovedDoctor>
+          }
+        />
+        <Route
+          path="/medical-records/:id"
+          element={
+            <RequireApprovedDoctor>
+              <MedicalRecordDetailPage />
+            </RequireApprovedDoctor>
+          }
+        />
       </Route>
 
       {/* Redirect /dashboard to appropriate route */}

@@ -6,24 +6,50 @@ import { createVideoApi } from "@app/api-client";
 
 const videoApi = createVideoApi(api);
 
+export type PermissionStatus = "unknown" | "granted" | "denied" | "requesting";
+
 export function useVideoCall(appointmentId: string) {
   const [status, setStatus] = useState<"idle" | "connecting" | "connected" | "ended" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isMicOn, setIsMicOn] = useState(true);
   const [isCamOn, setIsCamOn] = useState(true);
+  const [permissionStatus, setPermissionStatus] = useState<PermissionStatus>("unknown");
 
   const roomRef = useRef<Room | null>(null);
   const localTracksRef = useRef<LocalTrack[]>([]);
   const localVideoRef = useRef<HTMLVideoElement>(null);
   const remoteVideoRef = useRef<HTMLVideoElement>(null);
+  const permissionStreamRef = useRef<MediaStream | null>(null);
+
+  const requestPermissions = useCallback(async () => {
+    setPermissionStatus("requesting");
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: true });
+      permissionStreamRef.current = stream;
+      setPermissionStatus("granted");
+    } catch (err: any) {
+      console.error("Permission denied:", err);
+      setPermissionStatus("denied");
+      const isDenied = err?.name === "NotAllowedError" || err?.name === "PermissionDeniedError";
+      setErrorMessage(
+        isDenied
+          ? "Bạn đã từ chối quyền truy cập Camera/Microphone. Vui lòng vào Cài đặt → Safari → Camera & Micro để cấp quyền."
+          : "Không thể truy cập Camera/Microphone. Thiết bị có thể đang được ứng dụng khác sử dụng."
+      );
+    }
+  }, []);
 
   const join = useCallback(async () => {
     setStatus("connecting");
     setErrorMessage(null);
     try {
-      // 1. Xin quyền Camera + Mic & tạo local tracks TRƯỚC để trình duyệt hiển thị popup hỏi quyền ngay lập tức
+      // 1. Tạo local tracks — dừng stream tạm từ bước permission trước
       let tracks: LocalTrack[] = [];
       try {
+        if (permissionStreamRef.current) {
+          permissionStreamRef.current.getTracks().forEach((t) => t.stop());
+          permissionStreamRef.current = null;
+        }
         tracks = await createLocalTracks({ audio: true, video: true });
         localTracksRef.current = tracks;
         const localVideoTrack = tracks.find((t) => t.kind === Track.Kind.Video);
@@ -127,6 +153,8 @@ export function useVideoCall(appointmentId: string) {
     errorMessage,
     isMicOn,
     isCamOn,
+    permissionStatus,
+    requestPermissions,
     toggleMic,
     toggleCam,
     join,

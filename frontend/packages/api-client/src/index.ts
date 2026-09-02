@@ -25,9 +25,11 @@ export type {
   MedicalRecordSummaryOut,
   MedicalRecordDetailOut,
 } from "./medicalApi";
+export { createMedicalRecordApi } from "./medicalRecordApi";
 export { createAppointmentApi } from "./appointmentApi";
 export type { AppointmentOut, AppointmentCreate } from "./appointmentApi";
-export { connectAppointmentSocket } from "./appointmentSocket";
+export { createNotificationApi } from "./notificationApi";
+export { connectNotificationSocket } from "./notificationSocket";
 export { createDoctorApi } from "./doctorApi";
 export { createAdminApi } from "./adminApi";
 export { createVideoApi } from "./videoApi";

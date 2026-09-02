@@ -13,6 +13,8 @@ import ChatPage from "./pages/ChatPage";
 import ImageAnalysisPage from "./pages/ImageAnalysisPage";
 import BookAppointmentPage from "./pages/BookAppointmentPage";
 import MyAppointmentsPage from "./pages/MyAppointmentsPage";
+import MedicalRecordListPage from "./pages/MedicalRecordListPage";
+import MedicalRecordDetailPage from "./pages/MedicalRecordDetailPage";
 import VideoCallPage from "./pages/VideoCallPage";
 
 function App() {
@@ -45,6 +47,8 @@ function App() {
         <Route path="/analyze" element={<ImageAnalysisPage />} />
         <Route path="/book" element={<BookAppointmentPage />} />
         <Route path="/appointments" element={<MyAppointmentsPage />} />
+        <Route path="/medical-records" element={<MedicalRecordListPage />} />
+        <Route path="/medical-records/:id" element={<MedicalRecordDetailPage />} />
         <Route path="/call/:appointmentId" element={<VideoCallPage />} />
       </Route>
 

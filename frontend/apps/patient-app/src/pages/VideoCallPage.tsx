@@ -18,6 +18,8 @@ export default function VideoCallPage() {
     errorMessage,
     isMicOn,
     isCamOn,
+    permissionStatus,
+    requestPermissions,
     toggleMic,
     toggleCam,
     join,
@@ -108,12 +110,40 @@ export default function VideoCallPage() {
                   : "Bấm nút bên dưới để bật Camera, Microphone và bắt đầu cuộc gọi."}
               </p>
             </div>
-            <button
-              onClick={join}
-              className="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-3 rounded-xl shadow-lg transition-transform active:scale-95"
-            >
-              🚀 Tham gia cuộc gọi ngay
-            </button>
+
+            {/* Bước 1 — xin quyền (bắt buộc trên iOS Safari) */}
+            {permissionStatus !== "granted" && (
+              <button
+                onClick={requestPermissions}
+                disabled={permissionStatus === "requesting"}
+                className="bg-yellow-500 hover:bg-yellow-600 disabled:opacity-60 text-white font-semibold px-6 py-3 rounded-xl shadow-lg transition-transform active:scale-95 flex items-center gap-2"
+              >
+                {permissionStatus === "requesting" ? (
+                  <>
+                    <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                    Đang yêu cầu quyền...
+                  </>
+                ) : (
+                  "🎙️📷 Cho phép truy cập Camera & Micro"
+                )}
+              </button>
+            )}
+
+            {/* Bước 2 — tham gia sau khi đã có quyền */}
+            {permissionStatus === "granted" && (
+              <button
+                onClick={join}
+                className="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-3 rounded-xl shadow-lg transition-transform active:scale-95"
+              >
+                🚀 Tham gia cuộc gọi ngay
+              </button>
+            )}
+
+            {permissionStatus === "denied" && (
+              <p className="text-sm text-rose-300 max-w-xs">
+                ⚠️ Quyền bị từ chối. Trên iPhone: Cài đặt → Safari → Camera / Microphone → chọn "Hỏi" hoặc "Cho phép".
+              </p>
+            )}
           </div>
         )}
 
