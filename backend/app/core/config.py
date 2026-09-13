@@ -41,6 +41,12 @@ class Settings(BaseSettings):
     LIVEKIT_API_KEY: str = "devkey"
     LIVEKIT_API_SECRET: str = "devsecret_doi_thanh_chuoi_dai_it_nhat_32_ky_tu"
 
+    # Internal service-to-service auth (agent worker → backend)
+    INTERNAL_API_SECRET: str = "change-me-internal-secret"
+
+    # Default LLM model dùng cho summarize transcript
+    LLAMA_DEFAULT_MODEL: str = "qwen3.5:2b"
+
     # Firebase
     FIREBASE_CREDENTIALS_PATH: str = "/app/secrets/firebase-service-account.json"
 

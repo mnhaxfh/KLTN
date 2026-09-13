@@ -42,7 +42,9 @@ class VideoService:
             await ensure_room(room_name)
             log = await self.video_repo.create(appointment_id, room_name, started_at=datetime.now(timezone.utc))
 
-        token = generate_token(room_name, str(current_user.id), current_user.email)
+        role = "doctor" if current_user.id == appt.doctor_id else "patient"
+        identity = f"{role}:{current_user.id}"
+        token = generate_token(room_name, identity, current_user.email)
         return {"room_name": room_name, "livekit_url": settings_livekit_url(), "token": token}
 
     async def end(self, appointment_id, current_user):

@@ -14,6 +14,16 @@ VISION_JSON_INSTRUCTION = (
     'đúng format: {"diagnosis_text": "...", "confidence": 0.0-1.0, "key_symptoms": ["..."]}'
 )
 
+TREATMENT_RECORD_JSON_INSTRUCTION = (
+    "Bạn nhận được bản ghi lời thoại (transcript) của một cuộc khám bệnh telemedicine giữa "
+    "bác sĩ và bệnh nhân, mỗi dòng có nhãn [doctor] hoặc [patient]. "
+    "Hãy đọc kỹ và trích xuất thông tin thành JSON hợp lệ DUY NHẤT, đúng format:\n"
+    '{"trieu_chung": "...", "tien_su": "...", "kham_lam_sang": "...", '
+    '"chan_doan_so_bo": "...", "huong_dieu_tri": "..."}\n'
+    "Nếu transcript không đề cập một mục nào, để giá trị null cho mục đó. "
+    "Không thêm bất kỳ văn bản nào ngoài JSON."
+)
+
 DEFAULT_HEADERS = {
     "User-Agent": "Mozilla/5.0",
     "ngrok-skip-browser-warning": "true",
@@ -206,3 +216,33 @@ async def get_digital_twin_reply(
         lora_adapter=lora_adapter,
     ):
         yield chunk
+
+async def generate_treatment_record(transcript_text: str, base_model: str) -> dict:
+    """Gọi 1 lần, không streaming — giống pattern analyze_image().
+    Việc ép JSON có cấu trúc cứng thay vì để model tự tóm tắt tự do là chủ đích:
+    tránh lặp lại vấn đề model 2B không đáng tin khi tự quản lý flow/format output.
+    """
+    payload = {
+        "model": base_model,
+        "messages": [
+            {"role": "system", "content": TREATMENT_RECORD_JSON_INSTRUCTION},
+            {"role": "user", "content": transcript_text},
+        ],
+        "stream": False,
+        "think": settings.LLAMA_EXTRACTION_THINK,
+    }
+    url = await get_llama_api_url()
+    async with httpx.AsyncClient(timeout=settings.LLAMA_EXTRACTION_TIMEOUT_SECONDS) as client:
+        response = await client.post(url, json=payload)
+        response.raise_for_status()
+        raw_content = response.json()["message"]["content"]
+        try:
+            return json.loads(raw_content)
+        except json.JSONDecodeError:
+            # Model thỉnh thoảng trả kèm markdown fence hoặc text thừa — fallback an toàn,
+            # không để lỗi parse làm crash request; bác sĩ sẽ thấy các trường trống và
+            # raw_transcript để tự đọc lại.
+            return {
+                "trieu_chung": None, "tien_su": None, "kham_lam_sang": None,
+                "chan_doan_so_bo": None, "huong_dieu_tri": None,
+            }

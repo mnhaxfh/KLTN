@@ -12,7 +12,7 @@ def _http_url() -> str:
     import os
     url = settings.LIVEKIT_URL.replace("ws://", "http://").replace("wss://", "https://")
     if os.path.exists("/.dockerenv"):
-        url = url.replace("localhost", "livekit")
+        url = url.replace("localhost", "livekit-server").replace("127.0.0.1", "livekit-server")
     return url
 
 

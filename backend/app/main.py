@@ -14,6 +14,7 @@ from app.websocket.notification_socket import router as notif_ws_router
 from app.api import medical_record
 from app.api import video
 from app.api import notification
+from app.api import transcript
 from app.utils.firebase_client import init_firebase
 
 app = FastAPI(title=settings.APP_NAME)
@@ -47,7 +48,7 @@ app.include_router(admin_router, prefix=settings.API_V1_PREFIX)
 app.include_router(medical_record.router, prefix=settings.API_V1_PREFIX)
 app.include_router(video.router, prefix=settings.API_V1_PREFIX)
 app.include_router(notification.router, prefix=settings.API_V1_PREFIX)
-
+app.include_router(transcript.router, prefix=settings.API_V1_PREFIX)
 # WebSocket routes (không có prefix HTTP)
 app.include_router(ws_router)
 app.include_router(notif_ws_router)

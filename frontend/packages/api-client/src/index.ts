@@ -33,3 +33,5 @@ export { connectNotificationSocket } from "./notificationSocket";
 export { createDoctorApi } from "./doctorApi";
 export { createAdminApi } from "./adminApi";
 export { createVideoApi } from "./videoApi";
+export { createTranscriptApi } from "./transcriptApi";
+export type { TranscriptSegmentOut, TreatmentRecordOut } from "./transcriptApi";

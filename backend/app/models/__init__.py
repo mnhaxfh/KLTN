@@ -13,3 +13,4 @@ from app.models.admin_audit_log import AdminAuditLog
 from app.models.video_call_log import VideoCallLog
 from app.models.notification import Notification
 from app.models.device_token import DeviceToken
+from app.models.transcript_segment import TranscriptSegment

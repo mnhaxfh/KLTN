@@ -38,16 +38,35 @@ services:
     volumes:
       - minio_data:/data
 
-  livekit:
+  livekit-server:
     image: livekit/livekit-server:latest
-    command: --dev --bind 0.0.0.0 --node-ip 127.0.0.1
-    environment:
-      LIVEKIT_KEYS: "${LIVEKIT_API_KEY}: ${LIVEKIT_API_SECRET}"
+    command: --config /etc/livekit.yaml
     ports:
       - "7880:7880"
       - "7881:7881"
-      - "55100-55200:55100-55200/udp"
-
+      - "50000-50100:50000-50100/udp"
+    volumes:
+      - ./livekit.yaml:/etc/livekit.yaml
+    restart: unless-stopped
+ 
+  agent-worker:
+    build:
+      context: ./agent-worker
+      dockerfile: Dockerfile
+    environment:
+      - LIVEKIT_URL=ws://livekit-server:7880
+      - LIVEKIT_API_KEY=devkey
+      - LIVEKIT_API_SECRET=devsecret1234567890abcdefgh12345   # >= 32 ký tự, khớp livekit.yaml
+      - BACKEND_API_URL=http://backend:8000              # tên service FastAPI trong cùng compose
+      - INTERNAL_API_SECRET=${INTERNAL_API_SECRET}       # đọc từ .env
+      - SHERPA_MODEL_DIR=/models/sherpa-zipformer-vi
+      - SILERO_VAD_PATH=/models/silero_vad.onnx
+    volumes:
+      - ./models:/models:ro
+    depends_on:
+      - livekit-server
+      - backend   # đổi đúng tên service FastAPI hiện có nếu khác "backend"
+    restart: unless-stopped
 volumes:
   pgdata:
   minio_data:
