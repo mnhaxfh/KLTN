@@ -12,6 +12,7 @@ services:
       - db
     volumes:
       - ./app:/app/app
+      - ./alembic:/app/alembic
       - ./secrets/firebase-service-account.json:/app/secrets/firebase-service-account.json:ro
 
   db:
@@ -48,7 +49,7 @@ services:
     volumes:
       - ./livekit.yaml:/etc/livekit.yaml
     restart: unless-stopped
- 
+
   agent-worker:
     build:
       context: ./agent-worker
@@ -56,16 +57,16 @@ services:
     environment:
       - LIVEKIT_URL=ws://livekit-server:7880
       - LIVEKIT_API_KEY=devkey
-      - LIVEKIT_API_SECRET=devsecret1234567890abcdefgh12345   # >= 32 ký tự, khớp livekit.yaml
-      - BACKEND_API_URL=http://backend:8000              # tên service FastAPI trong cùng compose
-      - INTERNAL_API_SECRET=${INTERNAL_API_SECRET}       # đọc từ .env
+      - LIVEKIT_API_SECRET=devsecret1234567890abcdefgh12345 # >= 32 ký tự, khớp livekit.yaml
+      - BACKEND_API_URL=http://backend:8000 # tên service FastAPI trong cùng compose
+      - INTERNAL_API_SECRET=${INTERNAL_API_SECRET} # đọc từ .env
       - SHERPA_MODEL_DIR=/models/sherpa-zipformer-vi
       - SILERO_VAD_PATH=/models/silero_vad.onnx
     volumes:
       - ./models:/models:ro
     depends_on:
       - livekit-server
-      - backend   # đổi đúng tên service FastAPI hiện có nếu khác "backend"
+      - backend # đổi đúng tên service FastAPI hiện có nếu khác "backend"
     restart: unless-stopped
 volumes:
   pgdata:

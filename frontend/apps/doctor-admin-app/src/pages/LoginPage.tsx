@@ -37,6 +37,8 @@ export default function LoginPage() {
         navigate("/admin/doctors");
       } else if (user.role === "doctor") {
         navigate("/doctor/dashboard");
+      } else if (user.role === "receptionist") {
+        navigate("/appointments");
       } else {
         navigate("/pending-approval");
       }

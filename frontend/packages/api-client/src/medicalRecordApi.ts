@@ -2,8 +2,18 @@
 import type { AxiosInstance } from "axios";
 import type { components } from "@app/types/api";
 
-type MedicalRecordSummaryOut = components["schemas"]["MedicalRecordSummaryOut"];
-type MedicalRecordDetailOut = components["schemas"]["MedicalRecordDetailOut"];
+export type MedicalRecordSummaryOut = components["schemas"]["MedicalRecordSummaryOut"] & {
+  doctor_id?: string | null;
+  source?: string | null;
+  dental_case_id?: number | null;
+  ai_result_metadata?: Record<string, any> | null;
+};
+export type MedicalRecordDetailOut = components["schemas"]["MedicalRecordDetailOut"] & {
+  doctor_id?: string | null;
+  source?: string | null;
+  dental_case_id?: number | null;
+  ai_result_metadata?: Record<string, any> | null;
+};
 
 interface MedicalRecordUpdatePayload {
   doctor_diagnosis?: string;

@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import { useAuthStore, connectNotificationSocket } from "@app/api-client";
@@ -14,131 +14,139 @@ import PatientDetailPage from "./pages/PatientDetailPage";
 import VideoCallPage from "./pages/VideoCallPage";
 import MedicalRecordListPage from "./pages/MedicalRecordListPage";
 import MedicalRecordDetailPage from "./pages/MedicalRecordDetailPage";
+import SchedulePage from "./pages/SchedulePage";
+import ReceptionistScheduleManagerPage from "./pages/ReceptionistScheduleManagerPage";
 
-function RequireApprovedDoctor({ children }: { children: React.ReactNode }) {
+// Guard chỉ cho bác sĩ đã approved
+function DoctorOnly({ children }: { children: React.ReactNode }) {
   const user = useAuthStore((s) => s.user);
-
-  if (user?.role === "doctor" && user?.approval_status !== "approved") {
-    return <PendingApprovalPage />;
-  }
-
+  if (!user || user.role !== "doctor") return <Navigate to="/" replace />;
+  if (user.approval_status !== "approved") return <PendingApprovalPage />;
   return <>{children}</>;
+}
+
+// Guard chỉ cho receptionist
+function ReceptionistOnly({ children }: { children: React.ReactNode }) {
+  const user = useAuthStore((s) => s.user);
+  if (!user || user.role !== "receptionist") return <Navigate to="/" replace />;
+  return <>{children}</>;
+}
+
+// Guard chỉ cho admin/super_admin
+function AdminOnly({ children }: { children: React.ReactNode }) {
+  const user = useAuthStore((s) => s.user);
+  if (!user || (user.role !== "admin" && user.role !== "super_admin"))
+    return <Navigate to="/" replace />;
+  return <>{children}</>;
+}
+
+// Guard cho cả doctor và receptionist (trang /appointments dùng chung)
+function DoctorOrReceptionist({ children }: { children: React.ReactNode }) {
+  const user = useAuthStore((s) => s.user);
+  if (!user) return <Navigate to="/login" replace />;
+  if (user.role === "doctor" && user.approval_status !== "approved")
+    return <PendingApprovalPage />;
+  if (user.role !== "doctor" && user.role !== "receptionist")
+    return <Navigate to="/" replace />;
+  return <>{children}</>;
+}
+
+/** Redirect về trang chủ đúng role sau khi login / load */
+function RoleRedirect() {
+  const { user, isAuthenticated } = useAuthStore();
+  if (!isAuthenticated || !user) return <Navigate to="/login" replace />;
+  if (user.role === "doctor") return <Navigate to="/doctor/dashboard" replace />;
+  if (user.role === "receptionist") return <Navigate to="/appointments" replace />;
+  if (user.role === "admin" || user.role === "super_admin")
+    return <Navigate to="/admin/doctors" replace />;
+  return <Navigate to="/login" replace />;
 }
 
 function App() {
   const queryClient = useQueryClient();
   const hydrate = useAuthStore((s) => s.hydrate);
-  const user = useAuthStore((s) => s.user);
-
-  // Kết nối WebSocket cho real-time appointment updates (cho cả doctor và admin)
-  useEffect(() => {
-    const socket = connectNotificationSocket(import.meta.env.VITE_WS_BASE_URL, (data) => {
-      if (data.event.startsWith("appointment_") || data.event === "new_appointment") {
-        queryClient.invalidateQueries({ queryKey: ["appointments"] });
-      }
-    });
-    return () => socket.close();
-  }, [queryClient]);
 
   useEffect(() => {
     hydrate();
   }, [hydrate]);
 
+  const queryClientRef = useRef(queryClient);
+  queryClientRef.current = queryClient;
+
+  useEffect(() => {
+    const wsBase = import.meta.env.VITE_WS_BASE_URL;
+    if (!wsBase) return;
+    const socket = connectNotificationSocket(wsBase, (data) => {
+      if (data.event.startsWith("appointment_") || data.event === "new_appointment") {
+        queryClientRef.current.invalidateQueries({ queryKey: ["appointments"] });
+      }
+    });
+    return () => socket.close();
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
   return (
     <Routes>
+      {/* ── Public ── */}
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
 
-      {/* Protected routes wrapped in AppLayout */}
+      {/* ── Tất cả protected routes dùng 1 layout group duy nhất ── */}
       <Route
         element={
-          <RequireAuth allowedRoles={["doctor", "admin", "super_admin"]}>
+          <RequireAuth allowedRoles={["doctor", "receptionist", "admin", "super_admin"]}>
             <AppLayout />
           </RequireAuth>
         }
       >
+        {/* Doctor only */}
         <Route
           path="/doctor/dashboard"
-          element={
-            <RequireApprovedDoctor>
-              <DoctorDashboardPage />
-            </RequireApprovedDoctor>
-          }
+          element={<DoctorOnly><DoctorDashboardPage /></DoctorOnly>}
         />
         <Route
-          path="/appointments"
-          element={
-            <RequireApprovedDoctor>
-              <AppointmentRequestsPage />
-            </RequireApprovedDoctor>
-          }
+          path="/schedule"
+          element={<DoctorOnly><SchedulePage /></DoctorOnly>}
         />
         <Route
           path="/doctor/patients/:patientId"
-          element={
-            <RequireApprovedDoctor>
-              <PatientDetailPage />
-            </RequireApprovedDoctor>
-          }
+          element={<DoctorOnly><PatientDetailPage /></DoctorOnly>}
         />
         <Route
           path="/call/:appointmentId"
-          element={
-            <RequireApprovedDoctor>
-              <VideoCallPage />
-            </RequireApprovedDoctor>
-          }
+          element={<DoctorOnly><VideoCallPage /></DoctorOnly>}
         />
-        <Route path="/admin/doctors" element={<DoctorApprovalPage />} />
         <Route
           path="/medical-records"
-          element={
-            <RequireApprovedDoctor>
-              <MedicalRecordListPage />
-            </RequireApprovedDoctor>
-          }
+          element={<DoctorOnly><MedicalRecordListPage /></DoctorOnly>}
         />
         <Route
           path="/medical-records/:id"
-          element={
-            <RequireApprovedDoctor>
-              <MedicalRecordDetailPage />
-            </RequireApprovedDoctor>
-          }
+          element={<DoctorOnly><MedicalRecordDetailPage /></DoctorOnly>}
+        />
+
+        {/* Doctor + Receptionist dùng chung — component tự phân biệt theo role */}
+        <Route
+          path="/appointments"
+          element={<DoctorOrReceptionist><AppointmentRequestsPage /></DoctorOrReceptionist>}
+        />
+
+        {/* Receptionist only */}
+        <Route
+          path="/receptionist/schedules"
+          element={<ReceptionistOnly><ReceptionistScheduleManagerPage /></ReceptionistOnly>}
+        />
+
+        {/* Admin only */}
+        <Route
+          path="/admin/doctors"
+          element={<AdminOnly><DoctorApprovalPage /></AdminOnly>}
         />
       </Route>
 
-      {/* Redirect /dashboard to appropriate route */}
-      <Route
-        path="/dashboard"
-        element={
-          user?.role === "admin" || user?.role === "super_admin" ? (
-            <Navigate to="/admin/doctors" replace />
-          ) : (
-            <Navigate to="/doctor/dashboard" replace />
-          )
-        }
-      />
-
-      {/* Default root redirect */}
-      <Route
-        path="/"
-        element={
-          user ? (
-            user.role === "doctor" ? (
-              <Navigate to="/doctor/dashboard" replace />
-            ) : user.role === "admin" || user.role === "super_admin" ? (
-              <Navigate to="/admin/doctors" replace />
-            ) : (
-              <Navigate to="/login" replace />
-            )
-          ) : (
-            <Navigate to="/login" replace />
-          )
-        }
-      />
-
-      <Route path="*" element={<Navigate to="/" replace />} />
+      {/* ── Fallback: redirect về trang chủ theo role ── */}
+      <Route path="/" element={<RoleRedirect />} />
+      <Route path="/dashboard" element={<RoleRedirect />} />
+      <Route path="*" element={<RoleRedirect />} />
     </Routes>
   );
 }

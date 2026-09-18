@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+﻿from pydantic import BaseModel
 from uuid import UUID
 from datetime import datetime, date
 
@@ -23,6 +23,7 @@ class MedicalRecordSummaryOut(BaseModel):
     id: UUID
     ai_diagnosis_text: str | None
     doctor_diagnosis: str | None
+    ai_result_metadata: dict | None = None
     created_at: datetime
 
     class Config:

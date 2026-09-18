@@ -11,8 +11,14 @@ interface NotificationEvent {
 export function connectNotificationSocket(
   wsBaseUrl: string,
   onEvent: (data: NotificationEvent) => void
-): WebSocket {
+): { close: () => void } {
   const token = localStorage.getItem("access_token");
+
+  // Không mở socket nếu chưa có token — tránh log "token=null" lỗi ở console
+  if (!token) {
+    return { close: () => {} };
+  }
+
   const socket = new WebSocket(`${wsBaseUrl}/ws/notifications?token=${token}`);
 
   socket.onmessage = (msg) => {

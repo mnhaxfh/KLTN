@@ -73,6 +73,30 @@
 }
 
 @theme inline {
+  --color-clinic-blue: var(--clinic-blue);
+  --color-clinic-blue-soft: var(--clinic-blue-soft);
+  --color-clinic-blue-border: var(--clinic-blue-border);
+  --color-clinic-page: var(--clinic-page);
+  --color-clinic-ink: var(--clinic-ink);
+  --color-clinic-muted: var(--clinic-muted);
+  --color-clinic-subtle: var(--clinic-subtle);
+  --color-clinic-border: var(--clinic-border);
+  --color-clinic-weekend: var(--clinic-weekend);
+  --color-clinic-weekend-border: var(--clinic-weekend-border);
+  --color-command-page: var(--command-page);
+  --color-command-surface: var(--command-surface);
+  --color-command-surface-muted: var(--command-surface-muted);
+  --color-command-rail: var(--command-rail);
+  --color-command-brand: var(--command-brand);
+  --color-command-brand-hover: var(--command-brand-hover);
+  --color-command-cyan: var(--command-cyan);
+  --color-command-mint: var(--command-mint);
+  --color-command-success: var(--command-success);
+  --color-command-amber: var(--command-amber);
+  --color-command-rose: var(--command-rose);
+  --color-command-ink: var(--command-ink);
+  --color-command-muted: var(--command-muted);
+  --color-command-border: var(--command-border);
   --color-background: hsl(var(--background));
   --color-foreground: hsl(var(--foreground));
   --color-card: hsl(var(--card));
@@ -149,6 +173,33 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+}
+
+:root {
+  --clinic-blue: #1565c0;
+  --clinic-blue-soft: #eaf3fc;
+  --clinic-blue-border: #bbd6f2;
+  --clinic-page: #f5f7fa;
+  --clinic-ink: #172033;
+  --clinic-muted: #667085;
+  --clinic-subtle: #98a2b3;
+  --clinic-border: #e3e8ef;
+  --clinic-weekend: #fff8f8;
+  --clinic-weekend-border: #f0e3e3;
+  --command-page: #07162f;
+  --command-surface: #ffffff;
+  --command-surface-muted: #f8fafc;
+  --command-rail: #020a1a;
+  --command-brand: #0b63ce;
+  --command-brand-hover: #2563eb;
+  --command-cyan: #67e8f9;
+  --command-mint: #34d399;
+  --command-success: #059669;
+  --command-amber: #fbbf24;
+  --command-rose: #e11d48;
+  --command-ink: #0f172a;
+  --command-muted: #64748b;
+  --command-border: #cbd5e1;
 }
 
 .dark {

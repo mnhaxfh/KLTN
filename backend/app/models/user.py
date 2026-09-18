@@ -7,6 +7,7 @@ from app.db.database import Base
 class UserRole(str, enum.Enum):
     patient = "patient"
     doctor = "doctor"
+    receptionist = "receptionist"
     admin = "admin"
     super_admin = "super_admin"
 

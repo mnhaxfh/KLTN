@@ -1,5 +1,13 @@
+from datetime import time
 from pydantic_settings import BaseSettings
 
+SLOT_DURATION_MINUTES = 30
+DEFAULT_WORK_START = time(8, 0)
+DEFAULT_WORK_END   = time(20, 0)
+
+# Khung giờ nghỉ trưa cố định — slot trong khoảng này tạo ra với status BLOCKED
+LUNCH_BREAK_START = time(11, 0)
+LUNCH_BREAK_END   = time(14, 0)
 class Settings(BaseSettings):
     APP_NAME: str = "Telehealth AI Backend"
     APP_ENV: str = "development"
@@ -49,6 +57,12 @@ class Settings(BaseSettings):
 
     # Firebase
     FIREBASE_CREDENTIALS_PATH: str = "/app/secrets/firebase-service-account.json"
+
+    # SSO Bridge với dentAI
+    BRIDGE_SECRET: str = "change-me-bridge-secret-min-32-chars"
+    DENTAI_FE_URL: str = "http://localhost:3001"
+    # URL public của dentAI media — dùng để build annotated image URL gửi sang Tele
+    DENTAI_MEDIA_URL: str = "http://localhost:8002/media"
 
     class Config:
         env_file = ".env"

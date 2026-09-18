@@ -19,7 +19,9 @@ TREATMENT_RECORD_JSON_INSTRUCTION = (
     "bác sĩ và bệnh nhân, mỗi dòng có nhãn [doctor] hoặc [patient]. "
     "Hãy đọc kỹ và trích xuất thông tin thành JSON hợp lệ DUY NHẤT, đúng format:\n"
     '{"trieu_chung": "...", "tien_su": "...", "kham_lam_sang": "...", '
-    '"chan_doan_so_bo": "...", "huong_dieu_tri": "..."}\n'
+    '"chan_doan_so_bo": "...", "huong_dieu_tri": "...", "ket_luan": "..."}\n'
+    "Trong đó, 'ket_luan' là 1 đoạn văn tổng kết súc tích, đầy đủ của bác sĩ tư vấn "
+    "(nêu rõ chẩn đoán tình trạng răng miệng, dặn dò chăm sóc và phương án điều trị cụ thể). "
     "Nếu transcript không đề cập một mục nào, để giá trị null cho mục đó. "
     "Không thêm bất kỳ văn bản nào ngoài JSON."
 )
@@ -237,12 +239,17 @@ async def generate_treatment_record(transcript_text: str, base_model: str) -> di
         response.raise_for_status()
         raw_content = response.json()["message"]["content"]
         try:
-            return json.loads(raw_content)
+            data = json.loads(raw_content)
+            if not data.get("ket_luan"):
+                parts = [data.get("chan_doan_so_bo"), data.get("huong_dieu_tri")]
+                synthesized = ". ".join(str(p).rstrip(".") for p in parts if p)
+                data["ket_luan"] = (synthesized + ".") if synthesized else None
+            return data
         except json.JSONDecodeError:
             # Model thỉnh thoảng trả kèm markdown fence hoặc text thừa — fallback an toàn,
             # không để lỗi parse làm crash request; bác sĩ sẽ thấy các trường trống và
             # raw_transcript để tự đọc lại.
             return {
                 "trieu_chung": None, "tien_su": None, "kham_lam_sang": None,
-                "chan_doan_so_bo": None, "huong_dieu_tri": None,
+                "chan_doan_so_bo": None, "huong_dieu_tri": None, "ket_luan": None,
             }

@@ -1,7 +1,9 @@
 from sqlalchemy import select, func, and_, cast, Date
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
+from fastapi import HTTPException
 from app.models.appointment import Appointment, AppointmentStatus
+from app.models.user import UserRole
 from datetime import datetime, timezone, date
 
 
@@ -17,14 +19,32 @@ class AppointmentRepository:
         return appt
 
     async def get_by_id(self, appointment_id) -> Appointment | None:
-        result = await self.db.execute(select(Appointment).where(Appointment.id == appointment_id))
+        result = await self.db.execute(
+            select(Appointment).where(Appointment.id == appointment_id)
+        )
         return result.scalar_one_or_none()
 
-    async def list_for_user(self, user_id, role: str) -> list[Appointment]:
-        column = Appointment.patient_id if role == "patient" else Appointment.doctor_id
-        result = await self.db.execute(
-            select(Appointment).where(column == user_id).order_by(Appointment.scheduled_at.desc())
-        )
+    # alias dùng trong AppointmentService
+    async def get(self, appointment_id) -> Appointment | None:
+        return await self.get_by_id(appointment_id)
+
+    async def list_for_user(self, current_user, status_filter=None):
+        query = select(Appointment)
+
+        if current_user.role == UserRole.patient:
+            query = query.where(Appointment.patient_id == current_user.id)
+        elif current_user.role == UserRole.doctor:
+            query = query.where(Appointment.doctor_id == current_user.id)
+        elif current_user.role == UserRole.receptionist:
+            pass  # KHÔNG lọc gì thêm — lễ tân thấy TOÀN BỘ appointment trong hệ thống
+        else:
+            raise HTTPException(403, "Role không hợp lệ để xem lịch hẹn")
+
+        if status_filter:
+            query = query.where(Appointment.status == status_filter)
+        query = query.order_by(Appointment.scheduled_at)
+
+        result = await self.db.execute(query)
         return result.scalars().all()
 
     async def update_status(self, appt: Appointment, status: str, cancel_reason: str | None = None) -> Appointment:
@@ -43,7 +63,7 @@ class AppointmentRepository:
         now = datetime.now(timezone.utc)
         result = await self.db.execute(
             select(Appointment)
-            .options(selectinload(Appointment.doctor))  # eager load để tránh lazy-load lỗi async
+            .options(selectinload(Appointment.doctor))
             .where(
                 Appointment.patient_id == patient_id,
                 Appointment.scheduled_at >= now,

@@ -1,15 +1,30 @@
-# Tạo bcrypt hash cho password "Admin1234"
-venv\Scripts\python.exe -c "from passlib.context import CryptContext; print(CryptContext(schemes=['bcrypt']).hash('Admin1234'))"
+# ──────────────────────────────────────────────────────────────
+# Tạo tài khoản admin / super_admin / receptionist
+# Chạy từ thư mục backend\
+# ──────────────────────────────────────────────────────────────
 
--- Thay <hash> bằng output lệnh trên
-INSERT INTO users (id, email, hashed_password, role, is_active)
-VALUES (gen_random_uuid(), 'admin@telehealth.com', '<hash>', 'admin', true)
-RETURNING id;
+# Tạo super_admin
+venv\Scripts\python.exe create_user.py --role super_admin --email superadmin@clinic.com --password "Admin1234" --name "Super Admin"
 
--- Lấy id vừa trả về, điền vào dưới
-INSERT INTO admins (admin_id, full_name)
-VALUES ('<id_vừa_lấy>', 'Super Admin');
+# Tạo admin thường
+venv\Scripts\python.exe create_user.py --role admin --email admin@clinic.com --password "Admin1234" --name "Nguyen Van Admin"
+
+# Tạo lễ tân
+venv\Scripts\python.exe create_user.py --role receptionist --email letan@clinic.com --password "Letan123" --name "Le Thi Lan"
+
+# Hoặc chạy không tham số → nhập tay từng trường:
+venv\Scripts\python.exe create_user.py
 
 
-pnpm --filter doctor-admin-app dev  
-pnpm --filter patient-app dev
+# ──────────────────────────────────────────────────────────────
+# Khởi động frontend
+# ──────────────────────────────────────────────────────────────
+# Chạy cả 2 app cùng lúc (từ thư mục frontend\):
+.\dev.ps1
+#   patient-app    → http://localhost:5173
+#   doctor-admin   → http://localhost:5174
+
+# Hoặc chạy riêng từng app:
+pnpm --filter patient-app      exec vite --port 5173 --strictPort
+pnpm --filter doctor-admin-app exec vite --port 5174 --strictPort
+docker-compose -f dentai/dentAI/web/docker-compose.yml up --build -d backend scans_worker

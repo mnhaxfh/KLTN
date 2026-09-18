@@ -15,6 +15,9 @@ from app.api import medical_record
 from app.api import video
 from app.api import notification
 from app.api import transcript
+from app.api.schedule import router as schedule_router
+from app.api.sso import router as sso_router
+from app.api.integration import router as integration_router
 from app.utils.firebase_client import init_firebase
 
 app = FastAPI(title=settings.APP_NAME)
@@ -29,7 +32,8 @@ app.add_middleware(
         "http://127.0.0.1:5174",
         "http://192.168.1.215:5173",
         "http://192.168.1.215:5174",
-         "*",
+        "http://localhost:3001",   # dentAI FE
+        "http://127.0.0.1:3001",
     ],
     allow_credentials=True,
     allow_methods=["*"],
@@ -49,6 +53,9 @@ app.include_router(medical_record.router, prefix=settings.API_V1_PREFIX)
 app.include_router(video.router, prefix=settings.API_V1_PREFIX)
 app.include_router(notification.router, prefix=settings.API_V1_PREFIX)
 app.include_router(transcript.router, prefix=settings.API_V1_PREFIX)
+app.include_router(schedule_router, prefix=settings.API_V1_PREFIX)
+app.include_router(sso_router, prefix=settings.API_V1_PREFIX)
+app.include_router(integration_router, prefix=settings.API_V1_PREFIX)
 # WebSocket routes (không có prefix HTTP)
 app.include_router(ws_router)
 app.include_router(notif_ws_router)

@@ -14,6 +14,7 @@ export interface TreatmentRecordOut {
   kham_lam_sang: string | null;
   chan_doan_so_bo: string | null;
   huong_dieu_tri: string | null;
+  ket_luan: string | null;
   raw_transcript: string | null;
 }
 

@@ -26,12 +26,22 @@ class DoctorService:
         appt = await self.appointment_repo.get_by_id(appointment_id)
         if not appt or appt.doctor_id != doctor_id:
             raise HTTPException(status.HTTP_403_FORBIDDEN, "Not your appointment")
-        if appt.status.value != "confirmed":
-            raise HTTPException(status.HTTP_400_BAD_REQUEST, "Appointment must be confirmed before diagnosing")
+        if appt.status.value not in ("confirmed", "completed"):
+            # Tự động chuyển sang confirmed nếu đang pending khi bác sĩ khám
+            await self.appointment_repo.update_status(appt, "confirmed")
 
         record = await self.record_repo.get_by_appointment_id(appointment_id)
+        if not record:
+            # Tìm hồ sơ bệnh nhân từ dentAI liên quan nếu chưa gắn appointment_id
+            patient_records = await self.record_repo.list_by_patient(appt.patient_id)
+            for pr in patient_records:
+                if pr.appointment_id == appointment_id or (pr.source == "dentai" and not pr.appointment_id):
+                    record = pr
+                    await self.record_repo.update(record, {"appointment_id": appointment_id, "doctor_id": doctor_id})
+                    break
+
         if record:
-            record = await self.record_repo.update(record, {"doctor_diagnosis": diagnosis, "prescription": prescription})
+            record = await self.record_repo.update(record, {"doctor_diagnosis": diagnosis, "prescription": prescription, "doctor_id": doctor_id})
         else:
             record = await self.record_repo.create(
                 patient_id=appt.patient_id, doctor_id=doctor_id, appointment_id=appointment_id,

@@ -27,4 +27,5 @@ class TreatmentRecordOut(BaseModel):
     kham_lam_sang: str | None = None
     chan_doan_so_bo: str | None = None
     huong_dieu_tri: str | None = None
+    ket_luan: str | None = None          # Đoạn văn kết luận tổng hợp của bác sĩ tư vấn
     raw_transcript: str | None = None   # trả kèm để bác sĩ đối chiếu khi chỉnh sửa

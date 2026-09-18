@@ -5,10 +5,13 @@ from uuid import UUID
 class MedicalRecordSummaryOut(BaseModel):
     id: UUID
     patient_id: UUID
-    doctor_id: UUID
-    ai_diagnosis_text: str | None
-    doctor_diagnosis: str | None
+    doctor_id: UUID | None = None
+    ai_diagnosis_text: str | None = None
+    doctor_diagnosis: str | None = None
     created_at: datetime
+    source: str | None = None
+    dental_case_id: int | None = None
+    ai_result_metadata: dict | None = None
 
     class Config:
         from_attributes = True
@@ -16,14 +19,16 @@ class MedicalRecordSummaryOut(BaseModel):
 class MedicalRecordDetailOut(BaseModel):
     id: UUID
     patient_id: UUID
-    doctor_id: UUID
-    twin_id: UUID | None
-    appointment_id: UUID | None
-    chat_session_id: UUID | None
-    ai_diagnosis_text: str | None
-    ai_result_metadata: dict | None
-    doctor_diagnosis: str | None
-    prescription: str | None
+    doctor_id: UUID | None = None
+    twin_id: UUID | None = None
+    appointment_id: UUID | None = None
+    chat_session_id: UUID | None = None
+    ai_diagnosis_text: str | None = None
+    ai_result_metadata: dict | None = None
+    doctor_diagnosis: str | None = None
+    prescription: str | None = None
+    source: str | None = None
+    dental_case_id: int | None = None
     created_at: datetime
     updated_at: datetime
 

@@ -25,6 +25,7 @@ class Appointment(Base):
     doctor_id = Column(UUID(as_uuid=True), ForeignKey("doctors.doctor_id"), nullable=False, index=True)
     twin_id = Column(UUID(as_uuid=True), ForeignKey("doctor_digital_twins.id", ondelete="SET NULL"), nullable=True)
     chat_session_id = Column(UUID(as_uuid=True), ForeignKey("chat_sessions.id", ondelete="SET NULL"), nullable=True)
+    slot_id = Column(UUID(as_uuid=True), ForeignKey("doctor_time_slots.id", ondelete="SET NULL"), nullable=True, index=True)
     scheduled_at = Column(DateTime(timezone=True), nullable=False)
     duration_minutes = Column(Integer, nullable=False, default=30)
     reason = Column(String(500), nullable=True)

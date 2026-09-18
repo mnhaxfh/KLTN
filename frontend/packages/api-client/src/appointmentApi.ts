@@ -3,7 +3,9 @@ import type { AxiosInstance } from "axios";
 import type { components } from "@app/types/api";
 
 export type AppointmentOut = components["schemas"]["AppointmentOut"];
-export type AppointmentCreate = components["schemas"]["AppointmentCreate"];
+export type AppointmentCreate = components["schemas"]["AppointmentCreate"] & {
+  medical_record_id?: string | null;
+};
 
 interface StatusUpdatePayload {
   status: "confirmed" | "completed" | "cancelled";

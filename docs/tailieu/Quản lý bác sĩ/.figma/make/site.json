@@ -1,0 +1,10 @@
+{
+  "description": "Manage doctor schedules and patient information efficiently with this intuitive web application designed for healthcare professionals.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

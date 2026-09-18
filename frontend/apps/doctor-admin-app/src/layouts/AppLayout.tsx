@@ -15,6 +15,7 @@ export default function AppLayout() {
 
   const isDoctor = user?.role === "doctor";
   const isAdmin = user?.role === "admin" || user?.role === "super_admin";
+  const isReceptionist = user?.role === "receptionist";
 
   const isActive = (path: string) => location.pathname === path;
 
@@ -58,6 +59,16 @@ export default function AppLayout() {
                 >
                   🗂️ Bệnh án
                 </Link>
+                <Link
+                  to="/schedule"
+                  className={`text-sm font-medium transition-colors ${
+                    isActive("/schedule")
+                      ? "text-blue-600 font-semibold"
+                      : "text-gray-700 hover:text-blue-600"
+                  }`}
+                >
+                  🗓️ Lịch làm việc
+                </Link>
               </>
             )}
             {isAdmin && (
@@ -72,6 +83,30 @@ export default function AppLayout() {
                 🩺 Duyệt Bác sĩ
               </Link>
             )}
+            {isReceptionist && (
+              <>
+                <Link
+                  to="/appointments"
+                  className={`text-sm font-medium transition-colors ${
+                    isActive("/appointments")
+                      ? "text-blue-600 font-semibold"
+                      : "text-gray-700 hover:text-blue-600"
+                  }`}
+                >
+                  📅 Tất cả lịch hẹn
+                </Link>
+                <Link
+                  to="/receptionist/schedules"
+                  className={`text-sm font-medium transition-colors ${
+                    isActive("/receptionist/schedules")
+                      ? "text-blue-600 font-semibold"
+                      : "text-gray-700 hover:text-blue-600"
+                  }`}
+                >
+                  🗓️ Quản lý lịch bác sĩ
+                </Link>
+              </>
+            )}
           </div>
         </div>
 
@@ -81,7 +116,15 @@ export default function AppLayout() {
               {user?.full_name ?? user?.email}
             </span>
             <span className="text-xs text-gray-500 uppercase tracking-wide">
-              {user?.role === "doctor" ? "Bác sĩ" : user?.role}
+              {user?.role === "doctor"
+                ? "Bác sĩ"
+                : user?.role === "receptionist"
+                ? "Lễ tân"
+                : user?.role === "admin"
+                ? "Quản trị"
+                : user?.role === "super_admin"
+                ? "Super Admin"
+                : user?.role}
             </span>
           </div>
           <button

@@ -35,3 +35,4 @@ export { createAdminApi } from "./adminApi";
 export { createVideoApi } from "./videoApi";
 export { createTranscriptApi } from "./transcriptApi";
 export type { TranscriptSegmentOut, TreatmentRecordOut } from "./transcriptApi";
+export { createScheduleApi } from "./scheduleApi";

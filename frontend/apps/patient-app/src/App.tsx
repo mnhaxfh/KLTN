@@ -16,6 +16,7 @@ import MyAppointmentsPage from "./pages/MyAppointmentsPage";
 import MedicalRecordListPage from "./pages/MedicalRecordListPage";
 import MedicalRecordDetailPage from "./pages/MedicalRecordDetailPage";
 import VideoCallPage from "./pages/VideoCallPage";
+import SSOPage from "./pages/SSOPage";
 
 function App() {
   const hydrate = useAuthStore((s) => s.hydrate);
@@ -29,6 +30,8 @@ function App() {
       {/* Public routes */}
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
+      {/* SSO entry point từ dentAI — KHÔNG wrap RequireAuth, tự xử lý auth */}
+      <Route path="/sso" element={<SSOPage />} />
 
       {/* Protected routes */}
       <Route
