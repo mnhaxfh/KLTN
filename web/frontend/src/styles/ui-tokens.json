@@ -1,0 +1,10 @@
+{
+  "colors": {
+    "primary": { "DEFAULT": "#084CB2", "50": "#eff6ff", "100": "#dbeafe", "500": "#084CB2", "600": "#073d8f", "700": "#062d6b" },
+    "surface": { "lowest": "#ffffff", "DEFAULT": "#faf9fa", "low": "#f3f2f4" },
+    "mgi": { "0": "#9ca3af", "1": "#22c55e", "2": "#eab308", "3": "#f97316", "4": "#ef4444" }
+  },
+  "fonts": { "sans": ["Inter", "sans-serif"], "serif": ["Noto Serif", "serif"] },
+  "radii": { "DEFAULT": "2px", "lg": "4px", "xl": "8px", "2xl": "12px" },
+  "sizes": { "controlFont": "0.875rem", "mobileControlFont": "16px", "cardTitle": "1rem" }
+}

@@ -1,0 +1,21 @@
+/* PrimeReact giữa preflight và utility Tailwind, dùng theme sinh từ token dentAI. */
+@import './prime-theme.css';
+
+@layer primereact {
+  :where(.app-ui) .tele-button { gap: .5rem; font-weight: 500; }
+  :where(.app-ui) .tele-button-danger { color: color-mix(in srgb, hsl(var(--danger)) 65%, black); }
+  :where(.app-ui) .tele-card .p-card-body,
+  :where(.app-ui) .tele-card .p-card-content { padding: 0; }
+  :where(.app-ui) .tele-badge { font-size: .75rem; font-weight: 500; padding: .25rem .5rem; }
+  :where(.app-ui) .tele-tag-success { background: hsl(var(--success) / .12); color: color-mix(in srgb, hsl(var(--success)) 55%, black); }
+  :where(.app-ui) .tele-tag-warning { background: hsl(var(--warning) / .12); color: color-mix(in srgb, hsl(var(--warning)) 50%, black); }
+  :where(.app-ui) .tele-tag-danger { background: hsl(var(--danger) / .12); color: color-mix(in srgb, hsl(var(--danger)) 60%, black); }
+  :where(.app-ui) .tele-tag-info { background: hsl(var(--info) / .12); color: color-mix(in srgb, hsl(var(--info)) 60%, black); }
+  :where(.app-ui) .tele-dialog .p-dialog-content { padding: 1.5rem; border-radius: inherit; }
+  :where(.app-ui) .tele-notifications .p-overlaypanel-content { padding: 0; }
+  :where(.app-ui) .tele-tabs .p-tabview-panels { padding: 1rem 0 0; }
+  @media (max-width: 639px) {
+    :where(.app-ui) .p-inputtext { font-size: var(--ui-mobile-control-size); }
+    :where(.app-ui) .tele-dialog { max-height: calc(100dvh - 2rem); }
+  }
+}

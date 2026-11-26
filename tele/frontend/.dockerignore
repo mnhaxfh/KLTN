@@ -1,0 +1,9 @@
+**/node_modules
+**/dist
+**/.vite
+**/.turbo
+*.log
+**/.env
+**/.env.*
+**/.production-smoke
+**/output

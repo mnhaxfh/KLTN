@@ -1,0 +1,152 @@
+/* Scoped to booking, including its summary dialog. PrimeReact keeps calendar keys/focus. */
+.booking-page,
+.booking-page :where(h1, h2, h3),
+.dentai-patient:has(.booking-page) header h1 {
+  font-family: var(--font-sans, var(--font-family));
+}
+.booking-page { min-width: 0; color: var(--text-color); }
+.booking-page :where(button, input, textarea, .p-dropdown) { font-family: inherit; }
+.booking-page :where(input, textarea, .p-dropdown-label) { font-size: 1rem; }
+.booking-page .tele-button.bg-primary { background: var(--primary-color); color: var(--primary-color-text); }
+.booking-page :where(button, input, textarea, .p-dropdown):focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+.booking-choice-card { container-type: inline-size; }
+.booking-panels { display: grid; align-items: start; gap: 1rem; min-width: 0; }
+.booking-step-header { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.booking-step-header h2 { flex: 1 1 auto; }
+.booking-page .booking-refresh { color: var(--text-color-secondary); }
+.booking-time-panel { display: flex; flex-direction: column; }
+.booking-time-body { min-height: 0; min-width: 0; flex: 1; }
+.booking-slot-scroll {
+  max-height: 40dvh;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  padding: .25rem;
+  overscroll-behavior-y: contain;
+}
+.booking-slot-scroll-short { max-height: none; overflow-y: visible; }
+.booking-slot-groups { display: grid; gap: .75rem; }
+.booking-slot-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+.booking-page .booking-session-label {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding-block: .25rem;
+  background: var(--surface-card);
+  color: var(--text-color-secondary);
+  font-size: .75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+.booking-page .booking-slot-button {
+  min-width: 2.75rem;
+  height: auto;
+  font-size: .875rem;
+  color: var(--text-color);
+  border: 1px solid var(--surface-border);
+  background: var(--surface-card);
+}
+.booking-page .booking-slot-button:disabled { color: var(--text-color-secondary); background: var(--surface-hover); }
+.booking-page .booking-slot-button[aria-pressed="true"] {
+  color: var(--primary-color);
+  background: var(--highlight-bg);
+  border: 1px solid var(--primary-color);
+}
+.booking-doctor-picker { min-height: 2.75rem; }
+.booking-doctor-option { display: grid; gap: .15rem; white-space: normal; overflow-wrap: anywhere; }
+.booking-doctor-option small { color: var(--text-color-secondary); }
+.booking-calendar-legend { display: flex; flex-wrap: wrap; gap: .75rem; }
+.booking-calendar-legend > span { display: inline-flex; align-items: center; gap: .35rem; }
+.booking-day-dot { display: inline-block; width: .375rem; height: .375rem; border-radius: 50%; background: var(--primary-color); }
+.booking-day-dot-full { border: 1px solid currentColor; background: transparent; }
+.booking-summary-rows { display: grid; gap: 1rem; }
+.booking-summary-row { display: flex; gap: .75rem; align-items: start; color: var(--text-color-secondary); }
+.booking-summary-row > :first-child { flex-shrink: 0; margin-top: .25rem; }
+.booking-summary-row > div { flex: 1; min-width: 0; }
+.booking-summary-row dt { font-size: .75rem; color: var(--text-color-secondary); }
+.booking-summary-row dd { margin-top: .25rem; overflow-wrap: anywhere; line-height: 1.6; }
+.booking-summary-row[data-filled="true"] dd { color: var(--text-color); font-weight: 500; }
+.booking-summary-row[data-filled="true"] > :first-child { color: var(--primary-color); }
+.booking-page .booking-summary-edit { min-width: 2.75rem; flex-shrink: 0; padding: .25rem; color: var(--primary-color); }
+.booking-summary-content > button { height: auto; white-space: normal; }
+.booking-panel-title { font-size: 1rem; font-weight: 600; scroll-margin-block: 1rem; }
+.booking-page :is(.booking-panel-title, #booking-reason):focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.booking-page #booking-reason { scroll-margin-block: 1rem; }
+.booking-calendar .p-datepicker {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.booking-calendar .p-datepicker-header { padding: 0 0 .5rem; border: 0; background: transparent; }
+.booking-calendar .p-datepicker-title { margin: 0; line-height: inherit; }
+.booking-calendar .p-datepicker-title button { font-size: .875rem; padding: .25rem; color: var(--text-color); }
+.booking-calendar .p-datepicker :is(.p-datepicker-prev, .p-datepicker-next) {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  color: var(--text-color-secondary);
+}
+.booking-calendar .p-datepicker-calendar { width: 100%; margin: 0; table-layout: fixed; font-size: .875rem; }
+.booking-calendar .p-datepicker-calendar th { padding: .5rem 0; color: var(--text-color-secondary); font-size: .75rem; font-weight: 500; }
+.booking-calendar .p-datepicker-calendar td { padding: 0; }
+.booking-calendar .p-datepicker-calendar td > span {
+  width: 100%;
+  min-width: 0;
+  height: 2.75rem;
+  border: 1px solid transparent;
+  border-radius: var(--border-radius);
+  color: var(--text-color);
+  background: transparent;
+}
+.booking-calendar .p-datepicker-calendar td > span.p-disabled { color: var(--text-color-secondary); opacity: .5; cursor: default; }
+.booking-calendar .p-datepicker-calendar td > span.p-disabled:has(.booking-day-dot-full) { opacity: .85; }
+.booking-calendar .p-datepicker-calendar td > span:not(.p-disabled):not(.p-highlight):hover { background: var(--surface-hover); }
+.booking-calendar .p-datepicker-calendar td > span.p-highlight { color: var(--primary-color); background: var(--highlight-bg); border-color: var(--primary-color); }
+.booking-calendar .p-datepicker-calendar td > span:focus { box-shadow: var(--focus-ring); }
+.booking-confirm-footer {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 40;
+  padding: .75rem 1rem calc(.75rem + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--surface-border);
+  background: var(--surface-card);
+}
+.tele-dialog.booking-page { max-height: calc(100dvh - 2rem); overflow-y: auto; }
+@media (width < 768px) {
+  .booking-form { padding-bottom: calc(8rem + env(safe-area-inset-bottom)); }
+  .tele-dialog.booking-page {
+    align-self: flex-end;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+@media (min-width: 768px) {
+  .booking-confirm-footer { position: static; padding: 0; border: 0; background: transparent; }
+}
+@container (min-width: 640px) {
+  .booking-panels {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "calendar doctor" "calendar time";
+  }
+  .booking-calendar-panel { grid-area: calendar; }
+  .booking-doctor-panel { grid-area: doctor; }
+  .booking-time-panel { grid-area: time; }
+  .booking-slot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1280px) {
+  /* The patient shell has a 240px sidebar; reserve room for both booking columns. */
+  .booking-layout { grid-template-columns: minmax(0, 1fr) minmax(16rem, .4fr); }
+  .booking-slot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .booking-page *, .booking-page *::before, .booking-page *::after { scroll-behavior: auto; animation: none; transition: none; }
+}

@@ -1,0 +1,18 @@
+[
+  { "href": "/dashboard", "icon": "dashboard", "label": "Tổng quan", "prefix": "/dashboard" },
+  { "href": "/users", "icon": "group", "label": "Quản lý người dùng", "prefix": "/users", "roles": ["admin"] },
+  { "href": "/doctor-schedules", "icon": "calendar_month", "label": "Quản lý lịch trực", "prefix": "/doctor-schedules", "roles": ["admin"], "teleTarget": "/receptionist/schedules" },
+  { "href": "/system-log", "icon": "receipt_long", "label": "Lịch sử hệ thống", "prefix": "/system-log", "roles": ["admin"] },
+  { "href": "/history", "icon": "history", "label": "Lịch sử", "prefix": "/history" },
+  { "href": "/settings", "icon": "settings", "label": "Cài đặt", "prefix": "/settings", "roles": ["admin", "doctor"] },
+  {
+    "label": "AI hỗ trợ chẩn đoán lâm sàng", "icon": "auto_awesome",
+    "children": [
+      { "href": "/gingivitis", "icon": "oral_disease", "label": "Chẩn đoán viêm lợi", "prefix": "/gingivitis", "activePrefixes": ["/analysis"] },
+      { "href": "/scans", "icon": "radiology", "label": "Phim răng nanh ngầm 3D", "prefix": "/scans" },
+      { "href": "/plaque", "icon": "dentistry", "label": "Chẩn đoán mảng bám răng", "prefix": "/plaque" }
+    ]
+  },
+  { "href": "/library", "icon": "inventory_2", "label": "Kho dữ liệu", "prefix": "/library" },
+  { "href": "/chat", "icon": "forum", "label": "Hỏi đáp & trao đổi", "prefix": "/chat" }
+]

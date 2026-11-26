@@ -1,0 +1,182 @@
+services:
+
+  # ─────────────────────────────────────────────────────────────────
+  # Infrastructure
+  # ─────────────────────────────────────────────────────────────────
+
+  db:
+    image: postgres:16
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ACCESS_KEY:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_SECRET_KEY:-minioadmin}
+    expose:
+      - "9000"
+      - "9001"
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  livekit-server:
+    image: livekit/livekit-server:latest
+    command: --config /etc/livekit.yaml
+    ports:
+      - "7880:7880"
+      - "7881:7881"
+      - "50000-50100:50000-50100/udp"
+    volumes:
+      - ./backend/livekit.yaml:/etc/livekit.yaml:ro
+    restart: unless-stopped
+
+  # ─────────────────────────────────────────────────────────────────
+  # Backend API (FastAPI)
+  # ─────────────────────────────────────────────────────────────────
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      POSTGRES_HOST: db
+      FIREBASE_CREDENTIALS_PATH: /app/secrets/firebase-service-account.json
+      MINIO_ENDPOINT: minio:9000
+      LIVEKIT_URL: ws://livekit-server:7880
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://localhost:5174}
+      TELE_LEGACY_AI_ENABLED: ${TELE_LEGACY_AI_ENABLED:-false}
+      TELE_LOCAL_ADMIN_ENABLED: ${TELE_LOCAL_ADMIN_ENABLED:-false}
+      APP_ENV: ${APP_ENV:-production}
+      TELE_LOCAL_AUTH_ENABLED: ${TELE_LOCAL_AUTH_ENABLED:-false}
+    depends_on:
+      db:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    volumes:
+      - ./backend/secrets:/app/secrets:ro
+    restart: unless-stopped
+
+  # ─────────────────────────────────────────────────────────────────
+  # Agent Worker (LiveKit ASR)
+  # ─────────────────────────────────────────────────────────────────
+
+  webhook-worker:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    command: ["python", "-m", "app.services.webhook_worker"]
+    env_file: .env
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      DEBUG: "false"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import pathlib,time; paths=[pathlib.Path('/tmp/'+name) for name in ('tele-webhook-worker-heartbeat','tele-change-expiry-heartbeat')]; raise SystemExit(0 if all(p.exists() and time.time()-p.stat().st_mtime<180 for p in paths) else 1)"]
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  agent-worker:
+    build:
+      context: ./backend/agent-worker
+      dockerfile: Dockerfile
+    env_file: .env
+    environment:
+      LIVEKIT_URL: ws://livekit-server:7880
+      LIVEKIT_API_KEY: ${LIVEKIT_API_KEY:-devkey}
+      LIVEKIT_API_SECRET: ${LIVEKIT_API_SECRET}
+      BACKEND_API_URL: http://backend:8000
+      INTERNAL_API_SECRET: ${INTERNAL_API_SECRET}
+      SHERPA_MODEL_DIR: /models/sherpa-zipformer-vi
+      SILERO_VAD_PATH: /models/silero_vad.onnx
+    volumes:
+      - ./backend/models:/models:ro
+    depends_on:
+      - livekit-server
+      - backend
+    restart: unless-stopped
+
+  # ─────────────────────────────────────────────────────────────────
+  # Frontend — Patient App (port 5173)
+  # ─────────────────────────────────────────────────────────────────
+
+  patient-app:
+    build:
+      context: ./frontend
+      dockerfile: apps/patient-app/Dockerfile
+      additional_contexts:
+        ui-foundation: ../shared/ui
+        dentai-ui: ../web/frontend/src/styles
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-/api/v1}
+        VITE_WS_BASE_URL: ${VITE_WS_BASE_URL:-}
+        VITE_LIVEKIT_URL: ${VITE_LIVEKIT_URL:-ws://localhost:7880}
+        VITE_DENTAI_WEB_URL: ${VITE_DENTAI_WEB_URL:-http://localhost:3001}
+        VITE_UNIFIED_SESSIONS_ENABLED: ${UNIFIED_SESSIONS_ENABLED:-false}
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  # ─────────────────────────────────────────────────────────────────
+  # Frontend — Doctor / Admin App (port 5174)
+  # ─────────────────────────────────────────────────────────────────
+
+  doctor-admin-app:
+    build:
+      context: ./frontend
+      dockerfile: apps/doctor-admin-app/Dockerfile
+      additional_contexts:
+        ui-foundation: ../shared/ui
+        dentai-ui: ../web/frontend/src/styles
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-/api/v1}
+        VITE_WS_BASE_URL: ${VITE_WS_BASE_URL:-}
+        VITE_LIVEKIT_URL: ${VITE_LIVEKIT_URL:-ws://localhost:7880}
+        VITE_DENTAI_WEB_URL: ${VITE_DENTAI_WEB_URL:-http://localhost:3001}
+        VITE_UNIFIED_SESSIONS_ENABLED: ${UNIFIED_SESSIONS_ENABLED:-false}
+    ports:
+      - "5174:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  minio_data:

@@ -1,0 +1,30 @@
+.mobile-video-mode, .mobile-pip-tap { display: none; }
+.pip-cycle-icon { display: none; }
+@media (max-width: 767px) {
+  .call-stage-consultation .mobile-video-mode { display: inline-flex; }
+  .call-stage-consultation .call-status-bar { padding: 8px; gap: 8px; }
+  .call-stage-consultation .call-status-bar > div { gap: 8px; }
+  .call-stage-consultation .call-status-bar > button { min-width: 44px; padding: 8px; }
+  .call-stage-consultation .call-status-bar .font-mono { font-size: 12px; }
+  .call-stage-consultation[data-reading-mode="true"] .call-video-frame {
+    position: fixed; z-index: 40; left: var(--pip-x); top: var(--pip-y); width: 136px; height: auto; aspect-ratio: 16 / 9;
+    border: 1px solid hsl(var(--border)); border-radius: var(--radius); touch-action: none;
+    scroll-margin: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    transition: left .18s ease, top .18s ease;
+  }
+  .call-stage-consultation[data-reading-mode="true"] .call-video-frame[data-dragging="true"] { transition: none; }
+  .call-stage-consultation[data-reading-mode="true"] .call-self-view { right: 4px; top: 4px; width: 36px; }
+  .call-stage-consultation[data-reading-mode="true"] .call-self-view p { display: none; }
+  .call-stage-consultation[data-reading-mode="true"] .mobile-pip-tap { display: inline-flex; }
+  .call-stage-consultation[data-reading-mode="true"] .call-controls { padding: 8px; gap: 8px; }
+  .call-stage-consultation .call-controls button { padding-left: 8px; padding-right: 8px; }
+}
+@media (max-width: 359px) {
+  .call-stage-consultation .call-status-bar { padding: 4px; gap: 4px; }
+  .call-stage-consultation .call-status-bar > div { gap: 4px; }
+  .call-stage-consultation .pip-cycle-icon { display: inline; font-size: 20px; }
+  .call-stage-consultation .pip-cycle-label { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .call-stage-consultation .call-video-frame { transition: none !important; }
+}

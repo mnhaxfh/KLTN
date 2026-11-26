@@ -1,0 +1,39 @@
+# Secrets & env
+.env
+backend/secrets/
+backend/.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+backend/venv/
+
+# Node / Frontend
+node_modules/
+frontend/node_modules/
+frontend/apps/*/node_modules/
+frontend/packages/*/node_modules/
+frontend/apps/*/dist/
+
+# Build artifacts
+dist/
+build/
+*.egg-info/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Backup files
+*.bak
+
+# Design reference images (local docs)
+frontend/docs/
+
+# Style guide pages (dev-only)
+frontend/apps/*/src/pages/StyleGuidePage.tsx
+
+# Docker volumes (nếu mount local)
+backend/models/

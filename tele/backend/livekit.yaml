@@ -1,0 +1,15 @@
+port: 7880
+room:
+  auto_create: false
+rtc:
+  tcp_port: 7881
+  port_range_start: 50000
+  port_range_end: 50100
+  use_external_ip: false
+keys:
+  replace-with-random-livekit-key: replace-with-random-livekit-secret-at-least-32-characters
+webhook:
+  # Trùng tên key trong keys và LIVEKIT_API_KEY; URL nội bộ, không cần expose thêm cổng.
+  api_key: replace-with-random-livekit-key
+  urls:
+    - http://backend:8000/api/v1/video/livekit-webhook

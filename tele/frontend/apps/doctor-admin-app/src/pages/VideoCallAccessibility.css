@@ -1,0 +1,33 @@
+/* Call-scoped contrast uses existing semantic tokens; structural card lines remain decorative. */
+:is(.doctor-call-workspace,.image-viewer,.call-report-dialog,.p-confirm-dialog) .text-muted-foreground,
+:is(.doctor-call-workspace,.image-viewer,.call-report-dialog) .tele-badge.bg-muted {
+  color: color-mix(in srgb, hsl(var(--muted-foreground)) 75%, hsl(var(--foreground)));
+}
+:is(.doctor-call-workspace,.image-viewer,.call-report-dialog) .text-success { color: color-mix(in srgb, hsl(var(--success)) 50%, hsl(var(--foreground))); }
+:is(.doctor-call-workspace,.image-viewer,.call-report-dialog) .text-warning { color: color-mix(in srgb, hsl(var(--warning)) 40%, hsl(var(--foreground))); }
+:is(.doctor-call-workspace,.image-viewer,.call-report-dialog) .text-danger { color: color-mix(in srgb, hsl(var(--danger)) 60%, hsl(var(--foreground))); }
+:is(.doctor-call-workspace,.image-viewer,.call-report-dialog,.p-confirm-dialog) :is(button.border-border,input,textarea,.p-dropdown) { border-color: hsl(var(--muted-foreground)); }
+.doctor-call-workspace button[class*="border-warning"] { border-color: hsl(var(--muted-foreground)); }
+:is(.doctor-call-workspace,.image-viewer,.call-report-dialog,.p-confirm-dialog) button[class*="border-danger"] { border-color: color-mix(in srgb, hsl(var(--danger)) 60%, hsl(var(--foreground))); }
+:is(.doctor-call-workspace,.image-viewer,.call-report-dialog,.p-confirm-dialog) :is(button:disabled,[aria-disabled="true"]) {
+  opacity: 1; color: hsl(var(--foreground)); background: hsl(var(--muted)); border-color: hsl(var(--muted-foreground)); cursor: not-allowed;
+}
+.doctor-call-tabs .p-tabview-nav-link { border-color: transparent; }
+.doctor-call-tabs .p-tabview-nav-link[aria-selected="true"] { border-color: hsl(var(--primary)); }
+:is(.doctor-call-workspace,.image-viewer,.call-report-dialog,.p-confirm-dialog) :is(button,a,input,textarea,[tabindex]):focus-visible {
+  outline: 2px solid hsl(var(--primary)); outline-offset: 2px;
+}
+.doctor-call-workspace .mobile-pip-tap:focus-visible { outline-offset: -4px; }
+.dentai-doctor:has(.doctor-call-workspace) > div > header :is(button,a) { min-height: 44px; min-width: 44px; }
+.dentai-doctor:has(.doctor-call-workspace) > div > header a { display: inline-flex; align-items: center; }
+.dentai-doctor:has(.doctor-call-workspace) > div > header :is(.p-disabled,[aria-disabled="true"]) { opacity: 1; color: hsl(var(--muted-foreground)); }
+.app-ui :is(.tele-dialog,.p-confirm-dialog) button,
+.app-ui .tele-shell-drawer .p-sidebar-close,
+.app-ui .p-toast-icon-close { min-height: 44px; min-width: 44px; }
+.call-stage-consultation[data-reading-mode="true"] .call-video-frame { border-color: hsl(var(--primary)); }
+.call-ai-waveform { animation: call-ai-waveform 2s ease-in-out infinite; }
+@keyframes call-ai-waveform { 0%, 100% { opacity: 1; } 50% { opacity: .8; } }
+@media (prefers-reduced-motion: reduce) {
+  .call-ai-waveform, .conclusion-section { animation: none !important; }
+  .doctor-call-workspace *, .image-viewer * { scroll-behavior: auto; transition-duration: 0s !important; }
+}

@@ -1,0 +1,6 @@
+livekit-agents>=0.9
+livekit>=0.17
+sherpa-onnx>=1.10
+numpy
+scipy
+httpx

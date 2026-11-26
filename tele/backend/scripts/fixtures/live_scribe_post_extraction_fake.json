@@ -1,0 +1,43 @@
+{
+  "fixture_id": "synthetic-post-extraction-consultation-v1",
+  "fake_data": true,
+  "description": "Independently fabricated post-extraction conversation. Checklist is evaluation-only and must never enter extraction prompts.",
+  "expected_facts": {
+    "must_contain": ["hàm trên bên phải", "200 mg", "không chảy máu", "nướu hơi đỏ", "tái khám"],
+    "must_not_contain": ["400 mg"]
+  },
+  "turns": [
+    {"speaker": "doctor", "text": "Bạn đã làm thủ thuật gì và hiện đang khó chịu ở vị trí nào?"},
+    {"speaker": "patient", "text": "Tôi nhổ một răng hàm trên bên phải cách đây ba ngày, hôm nay má bên đó hơi sưng."},
+    {"speaker": "doctor", "text": "Cơn đau ở vùng nhổ diễn biến thế nào từ hôm qua?"},
+    {"speaker": "patient", "text": "Đau âm ỉ mức bốn trên mười, không tăng so với hôm qua."},
+    {"speaker": "doctor", "text": "Bạn đã uống thuốc gì cho đợt khó chịu này?"},
+    {"speaker": "patient", "text": "Tôi nghĩ là ibuprofen 400 mg, uống một viên sau bữa sáng nay."},
+    {"speaker": "doctor", "text": "Bạn có thể xem lại hàm lượng trên vỏ thuốc được không?"},
+    {"speaker": "patient", "text": "Tôi vừa xem lại, tôi nói nhầm. Viên ibuprofen là 200 mg, không phải 400 mg; tôi chỉ uống một viên."},
+    {"speaker": "doctor", "text": "Vùng nhổ hiện có chảy máu không?"},
+    {"speaker": "patient", "text": "Không chảy máu từ sáng qua, nước bọt hôm nay trong."},
+    {"speaker": "doctor", "text": "Bạn có thấy sốt hoặc rét run không?"},
+    {"speaker": "patient", "text": "Tôi không sốt, không rét run và vẫn uống nước bình thường."},
+    {"speaker": "doctor", "text": "Má có sưng lan xuống cổ không?", "phase": "doctor_questions"},
+    {"speaker": "doctor", "text": "Bạn có khó nuốt hoặc khó thở không?", "phase": "doctor_questions"},
+    {"speaker": "doctor", "text": "Trong miệng có mùi hoặc vị lạ không?", "phase": "doctor_questions"},
+    {"speaker": "doctor", "text": "BAN CO DANG DUNG THUOC CHONG DONG KHONG", "phase": "doctor_questions"},
+    {"speaker": "patient", "text": "Sưng không lan xuống cổ, không khó nuốt, không khó thở. Tôi thấy vị hơi lạ nhưng không dùng thuốc chống đông."},
+    {"speaker": "doctor", "text": "Bạn nghiêng camera về vùng nướu cạnh chỗ nhổ giúp tôi được không?"},
+    {"speaker": "patient", "text": "Tôi đã nghiêng camera, chỗ này vẫn cảm giác căng nhẹ."},
+    {"speaker": "doctor", "text": "Qua hình ảnh video tôi quan sát thấy nướu hơi đỏ cạnh vị trí nhổ; hình ảnh không đủ để đánh giá toàn bộ ổ nhổ."},
+    {"speaker": "patient", "text": "Tôi chưa từng có phản ứng dị ứng với ibuprofen và hiện không uống thêm thuốc khác."},
+    {"speaker": "doctor", "text": "Trước đây bạn có bệnh nền ảnh hưởng đến đông máu không?"},
+    {"speaker": "patient", "text": "Tôi chưa được chẩn đoán bệnh rối loạn đông máu."},
+    {"speaker": "doctor", "text": "Nhận định sơ bộ là khó chịu sau nhổ răng cần được kiểm tra tại chỗ; chưa kết luận nguyên nhân của sưng qua video."},
+    {"speaker": "patient", "text": "Tôi muốn được kiểm tra trực tiếp vì vẫn lo vùng má bị sưng."},
+    {"speaker": "doctor", "text": "Kế hoạch là tái khám nha khoa trực tiếp vào ngày mai để kiểm tra vùng nhổ và đánh giá sưng."},
+    {"speaker": "patient", "text": "Tôi sẽ mang vỏ thuốc ibuprofen 200 mg đã dùng tới buổi khám."},
+    {"speaker": "doctor", "text": "Trong lúc chờ, thực hiện hướng dẫn chăm sóc sau nhổ đã nhận và tránh tự can thiệp vào vùng nhổ."},
+    {"speaker": "patient", "text": "Tôi xác nhận hôm nay không chảy máu và chỉ uống một viên ibuprofen 200 mg sau ăn sáng."},
+    {"speaker": "doctor", "text": "Nếu sưng tăng nhanh, chảy máu nhiều hoặc xuất hiện khó thở thì cần được đánh giá khẩn cấp."},
+    {"speaker": "patient", "text": "Tôi hiểu, sẽ theo dõi các biểu hiện đó và đến tái khám."},
+    {"speaker": "doctor", "text": "Kết luận tư vấn là theo dõi tình trạng sau nhổ răng hàm trên bên phải và tái khám trực tiếp; chưa xác định biến chứng qua video."}
+  ]
+}

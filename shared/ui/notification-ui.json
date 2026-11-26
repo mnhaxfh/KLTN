@@ -1,0 +1,42 @@
+{
+  "labels": {
+    "title": "Thông báo",
+    "dialog": "Trung tâm thông báo",
+    "markAll": "Đánh dấu đã đọc",
+    "loading": "Đang tải thông báo…",
+    "empty": "Chưa có thông báo nào",
+    "error": "Không tải được thông báo.",
+    "stale": "Chưa cập nhật được thông báo mới.",
+    "syncPending": "Chưa lấy được thông báo Tele. Danh sách và số chưa đọc chưa đầy đủ.",
+    "retry": "Thử lại"
+  },
+  "kindIcons": {
+    "share": "share", "processing": "task_alt", "message": "forum",
+    "result": "clinical_notes", "role": "badge", "system": "notifications"
+  },
+  "levelClasses": {
+    "info": "bg-blue-50 text-blue-600", "success": "bg-green-50 text-green-600",
+    "warning": "bg-amber-50 text-amber-600", "error": "bg-red-50 text-red-600"
+  },
+  "classes": {
+    "bell": "relative inline-flex shrink-0",
+    "badge": "pointer-events-none absolute right-0 top-0",
+    "header": "flex items-center justify-between gap-2 border-b border-gray-100 px-4 py-3",
+    "heading": "font-sans text-sm font-semibold text-gray-900",
+    "list": "max-h-[min(22rem,65vh)] overflow-y-auto",
+    "rows": "flex flex-col",
+    "item": "w-full justify-start gap-2.5 rounded-none border-0 border-b border-solid border-gray-100 px-3.5 py-2.5 text-left",
+    "readItem": "bg-white",
+    "unreadItem": "bg-[#eff6ff]/50",
+    "icon": "flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px]",
+    "body": "min-w-0 flex-1",
+    "titleRow": "flex items-start gap-2",
+    "title": "min-w-0 flex-1 truncate text-[13px]",
+    "readTitle": "font-medium text-[#062d6b]",
+    "unreadTitle": "font-semibold text-[#094cb2]",
+    "unreadDot": "mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#094cb2]",
+    "message": "mt-0.5 block truncate text-xs font-normal text-gray-500",
+    "state": "flex h-40 flex-col items-center justify-center gap-3 px-4 text-center",
+    "stateText": "text-sm text-gray-600"
+  }
+}

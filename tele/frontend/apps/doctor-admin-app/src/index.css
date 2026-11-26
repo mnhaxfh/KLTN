@@ -1,0 +1,292 @@
+@layer theme, base, primereact, components, utilities;
+@import url("https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined") layer(base);
+@import "tailwindcss";
+@import "../../../packages/ui/src/styles/prime.css";
+@import "@fontsource-variable/inter";
+
+/* Include shared components, whose layout utilities live outside this app. */
+@source "../../../packages/ui/src";
+@source "../../../../../shared/ui/notification-ui.json";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ─────────────────────────────────────────────────────────────
+   Doctor / Admin App — Design tokens (tông xanh dương #3B5BDB)
+   DESIGN.md §2 + §3
+───────────────────────────────────────────────────────────── */
+@layer base {
+  .dentai-material-symbol {
+    font-family: 'Material Symbols Outlined';
+    font-weight: normal;
+    font-style: normal;
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    direction: ltr;
+    user-select: none;
+    -webkit-font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
+    flex-shrink: 0;
+  }
+  :root {
+    /* Nền trang */
+    --background: 220 20% 97%;           /* #F6F7F9 */
+    --foreground: 225 30% 15%;           /* #1F2430 */
+
+    /* Card */
+    --card: 0 0% 100%;
+    --card-foreground: 225 30% 15%;
+
+    /* Popover */
+    --popover: 0 0% 100%;
+    --popover-foreground: 225 30% 15%;
+
+    /* Primary — xanh dương #3B5BDB */
+    --primary: 230 65% 54%;              /* #3B5BDB */
+    --primary-foreground: 0 0% 100%;
+
+    /* Primary soft — nền item sidebar active, chip (~10% tint) */
+    --primary-soft: 230 80% 96%;         /* #EEF2FF */
+
+    /* Secondary */
+    --secondary: 220 20% 94%;
+    --secondary-foreground: 225 30% 25%;
+
+    /* Muted */
+    --muted: 220 20% 95%;               /* #F1F3F6 */
+    --muted-foreground: 220 9% 46%;     /* #6B7280 */
+
+    /* Accent */
+    --accent: 230 80% 96%;
+    --accent-foreground: 230 65% 44%;
+
+    /* Semantic */
+    --success: 160 84% 39%;             /* #10B981 */
+    --warning: 38 92% 50%;              /* #F59E0B */
+    --danger: 0 84% 60%;               /* #EF4444 */
+    --info: 217 91% 60%;               /* #3B82F6 */
+
+    /* Destructive (alias danger) */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Border / Input / Ring */
+    --border: 220 13% 91%;             /* #E5E7EB */
+    --input: 220 13% 91%;
+    --ring: 230 65% 54% / 0.3;
+
+    /* Radius: 10px = 0.625rem */
+    --radius: 0.625rem;
+
+    /* ── Sidebar ── */
+    --sidebar: 0 0% 100%;
+    --sidebar-foreground: 225 30% 15%;
+    --sidebar-primary: 230 65% 54%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 230 80% 96%;
+    --sidebar-accent-foreground: 230 65% 44%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 230 65% 54%;
+
+    /* ── Chart ── */
+    --chart-1: 230 65% 54%;
+    --chart-2: 160 84% 39%;
+    --chart-3: 38 92% 50%;
+    --chart-4: 267 57% 55%;
+    --chart-5: 0 84% 60%;
+
+    /* ── Legacy clinic/command tokens (giữ nguyên để không vỡ code cũ) ── */
+    --clinic-blue: #1565c0;
+    --clinic-blue-soft: #eaf3fc;
+    --clinic-blue-border: #bbd6f2;
+    --clinic-page: #f5f7fa;
+    --clinic-ink: #172033;
+    --clinic-muted: #667085;
+    --clinic-subtle: #98a2b3;
+    --clinic-border: #e3e8ef;
+    --clinic-weekend: #fff8f8;
+    --clinic-weekend-border: #f0e3e3;
+
+    --command-page: #07162f;
+    --command-surface: #ffffff;
+    --command-surface-muted: #f8fafc;
+    --command-rail: #020a1a;
+    --command-brand: #0b63ce;
+    --command-brand-hover: #2563eb;
+    --command-cyan: #67e8f9;
+    --command-mint: #34d399;
+    --command-success: #059669;
+    --command-amber: #fbbf24;
+    --command-rose: #e11d48;
+    --command-ink: #0f172a;
+    --command-muted: #64748b;
+    --command-border: #cbd5e1;
+  }
+
+  .dark {
+    --background: 225 30% 10%;
+    --foreground: 220 20% 97%;
+    --card: 225 30% 13%;
+    --card-foreground: 220 20% 97%;
+    --popover: 225 30% 13%;
+    --popover-foreground: 220 20% 97%;
+    --primary: 230 65% 64%;
+    --primary-foreground: 0 0% 100%;
+    --primary-soft: 230 40% 20%;
+    --secondary: 225 25% 18%;
+    --secondary-foreground: 220 20% 90%;
+    --muted: 225 25% 18%;
+    --muted-foreground: 220 9% 60%;
+    --accent: 230 40% 20%;
+    --accent-foreground: 230 65% 75%;
+    --destructive: 0 84% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 225 20% 22%;
+    --input: 225 20% 22%;
+    --ring: 230 65% 64% / 0.3;
+    --sidebar: 225 30% 12%;
+    --sidebar-foreground: 220 20% 90%;
+    --sidebar-primary: 230 65% 64%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 230 40% 20%;
+    --sidebar-accent-foreground: 230 65% 75%;
+    --sidebar-border: 225 20% 22%;
+    --sidebar-ring: 230 65% 64%;
+  }
+}
+
+/* ─── Tailwind v4 @theme mapping ─── */
+@theme inline {
+  /* Fonts */
+  --font-sans: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --font-heading: 'Inter Variable', 'Inter', system-ui, sans-serif;
+
+  /* Colors — design system tokens */
+  --color-background:              hsl(var(--background));
+  --color-foreground:              hsl(var(--foreground));
+  --color-card:                    hsl(var(--card));
+  --color-card-foreground:         hsl(var(--card-foreground));
+  --color-popover:                 hsl(var(--popover));
+  --color-popover-foreground:      hsl(var(--popover-foreground));
+  --color-primary:                 hsl(var(--primary));
+  --color-primary-foreground:      hsl(var(--primary-foreground));
+  --color-primary-soft:            hsl(var(--primary-soft));
+  --color-secondary:               hsl(var(--secondary));
+  --color-secondary-foreground:    hsl(var(--secondary-foreground));
+  --color-muted:                   hsl(var(--muted));
+  --color-muted-foreground:        hsl(var(--muted-foreground));
+  --color-accent:                  hsl(var(--accent));
+  --color-accent-foreground:       hsl(var(--accent-foreground));
+  --color-destructive:             hsl(var(--destructive));
+  --color-destructive-foreground:  hsl(var(--destructive-foreground));
+  --color-border:                  hsl(var(--border));
+  --color-input:                   hsl(var(--input));
+  --color-ring:                    hsl(230 65% 54% / 0.3);
+  --color-success:                 hsl(var(--success));
+  --color-warning:                 hsl(var(--warning));
+  --color-danger:                  hsl(var(--danger));
+  --color-info:                    hsl(var(--info));
+
+  /* Sidebar */
+  --color-sidebar:                     hsl(var(--sidebar));
+  --color-sidebar-foreground:          hsl(var(--sidebar-foreground));
+  --color-sidebar-primary:             hsl(var(--sidebar-primary));
+  --color-sidebar-primary-foreground:  hsl(var(--sidebar-primary-foreground));
+  --color-sidebar-accent:              hsl(var(--sidebar-accent));
+  --color-sidebar-accent-foreground:   hsl(var(--sidebar-accent-foreground));
+  --color-sidebar-border:              hsl(var(--sidebar-border));
+  --color-sidebar-ring:                hsl(var(--sidebar-ring));
+
+  /* Chart */
+  --color-chart-1: hsl(var(--chart-1));
+  --color-chart-2: hsl(var(--chart-2));
+  --color-chart-3: hsl(var(--chart-3));
+  --color-chart-4: hsl(var(--chart-4));
+  --color-chart-5: hsl(var(--chart-5));
+
+  /* Legacy clinic/command tokens */
+  --color-clinic-blue:          var(--clinic-blue);
+  --color-clinic-blue-soft:     var(--clinic-blue-soft);
+  --color-clinic-blue-border:   var(--clinic-blue-border);
+  --color-clinic-page:          var(--clinic-page);
+  --color-clinic-ink:           var(--clinic-ink);
+  --color-clinic-muted:         var(--clinic-muted);
+  --color-clinic-subtle:        var(--clinic-subtle);
+  --color-clinic-border:        var(--clinic-border);
+  --color-clinic-weekend:       var(--clinic-weekend);
+  --color-clinic-weekend-border:var(--clinic-weekend-border);
+  --color-command-page:         var(--command-page);
+  --color-command-surface:      var(--command-surface);
+  --color-command-surface-muted:var(--command-surface-muted);
+  --color-command-rail:         var(--command-rail);
+  --color-command-brand:        var(--command-brand);
+  --color-command-brand-hover:  var(--command-brand-hover);
+  --color-command-cyan:         var(--command-cyan);
+  --color-command-mint:         var(--command-mint);
+  --color-command-success:      var(--command-success);
+  --color-command-amber:        var(--command-amber);
+  --color-command-rose:         var(--command-rose);
+  --color-command-ink:          var(--command-ink);
+  --color-command-muted:        var(--command-muted);
+  --color-command-border:       var(--command-border);
+
+  /* Radius */
+  --radius-sm:  calc(var(--radius) - 4px);
+  --radius-md:  calc(var(--radius) - 2px);
+  --radius-lg:  var(--radius);
+  --radius-xl:  calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  --radius-full: 9999px;
+}
+
+/* ─── Base styles ─── */
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+    box-sizing: border-box;
+  }
+
+  html {
+    font-family: 'Inter Variable', 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-size: 14px;
+    line-height: 1.5;
+  }
+}
+
+/* Nền giao diện riêng của bác sĩ, khớp màu/font/bố cục dentAI. */
+.dentai-doctor, .dentai-receptionist, .dentai-admin {
+  --background: 300 9% 98%;
+  --foreground: 221 39% 11%;
+  --primary: 216.2 90.4% 36.7%;
+  --primary-soft: 214 100% 97%;
+  --accent: 214 100% 97%;
+  --accent-foreground: 216.2 90.4% 36.7%;
+  --ring: 216.2 90.4% 36.7% / 0.3;
+  --radius: 0.5rem;
+  font-family: 'Inter Variable', Inter, sans-serif;
+}
+.dentai-doctor .font-dentai-serif,
+.dentai-doctor :where(h1, h2, h3),
+.dentai-receptionist .font-dentai-serif,
+.dentai-receptionist :where(h1, h2, h3),
+.dentai-admin .font-dentai-serif,
+.dentai-admin :where(h1, h2, h3) {
+  font-family: 'Noto Serif', Georgia, serif;
+}
+.dentai-doctor :where(h1, h2, h3), .dentai-receptionist :where(h1, h2, h3), .dentai-admin :where(h1, h2, h3) { font-weight: 600; }
