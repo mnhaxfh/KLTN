@@ -1,0 +1,379 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Tele SOAP comparison and scoring record 1.0",
+  "anyOf": [
+    {
+      "$ref": "#/$defs/decision"
+    },
+    {
+      "$ref": "#/$defs/run"
+    }
+  ],
+  "$defs": {
+    "decision": {
+      "type": "object",
+      "properties": {
+        "case_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "output_unit_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "predicted_field": {
+          "enum": [
+            "trieu_chung",
+            "tien_su",
+            "kham_lam_sang",
+            "chan_doan_so_bo",
+            "huong_dieu_tri",
+            "ket_luan"
+          ]
+        },
+        "predicted_text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reference_fact_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "enum": [
+            "matched",
+            "distorted",
+            "unsupported",
+            "supported_unlabeled",
+            "duplicate"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_utterance_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "error_types": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "wrong_field",
+              "wrong_subject",
+              "wrong_tooth",
+              "wrong_anatomy",
+              "wrong_time",
+              "wrong_polarity",
+              "wrong_certainty",
+              "wrong_event_status",
+              "lost_condition",
+              "wrong_speaker",
+              "other_distortion",
+              "no_evidence",
+              "outside_contract",
+              "coverage_gap",
+              "duplicate"
+            ]
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "contract_status": {
+          "enum": [
+            "eligible",
+            "outside_contract",
+            "unknown"
+          ]
+        },
+        "duplicate_of": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "review_status": {
+          "enum": [
+            "proposed",
+            "needs_review",
+            "human_confirmed",
+            "adjudicated"
+          ]
+        },
+        "reviewer_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_json_pointer": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "case_id",
+        "output_unit_id",
+        "predicted_field",
+        "predicted_text",
+        "reference_fact_id",
+        "status",
+        "reason",
+        "evidence_utterance_ids",
+        "error_types",
+        "contract_status",
+        "duplicate_of",
+        "review_status"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "status"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "matched"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "reference_fact_id": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "status"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "matched",
+                  "distorted",
+                  "supported_unlabeled"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "evidence_utterance_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "status"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "unsupported",
+                  "supported_unlabeled"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "reference_fact_id": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "status"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "duplicate"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "duplicate_of": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "duplicate_of": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "run": {
+      "type": "object",
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "condition": {
+          "enum": [
+            "gold_transcript",
+            "asr_transcript"
+          ]
+        },
+        "reference_manifest_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "decisions_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "live_scribe_config_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "segmentation": {
+          "type": "object",
+          "properties": {
+            "policy_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "time_base": {
+              "enum": [
+                "sample_index",
+                "monotonic_ms"
+              ]
+            },
+            "event_log_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "policy_id",
+            "time_base",
+            "event_log_sha256"
+          ],
+          "additionalProperties": false
+        },
+        "delivery": {
+          "type": "object",
+          "properties": {
+            "policy_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "event_log_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "policy_id",
+            "event_log_sha256"
+          ],
+          "additionalProperties": false
+        },
+        "finalization": {
+          "type": "object",
+          "properties": {
+            "policy_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "cutoff_log_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "policy_id",
+            "cutoff_log_sha256"
+          ],
+          "additionalProperties": false
+        },
+        "cases": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "case_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "output_unit_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 0,
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "case_id",
+              "output_unit_ids"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "run_id",
+        "condition",
+        "reference_manifest_sha256",
+        "decisions_sha256",
+        "live_scribe_config_sha256",
+        "segmentation",
+        "delivery",
+        "finalization",
+        "cases"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

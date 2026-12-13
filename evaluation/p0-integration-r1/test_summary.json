@@ -1,0 +1,47 @@
+{
+  "integration": {
+    "status": "Incomplete",
+    "steps": {
+      "Pass": 16,
+      "Fail": 2,
+      "Not tested": 2
+    },
+    "browser_e2e": false
+  },
+  "booking": {
+    "status": "Pass",
+    "rounds": 5,
+    "requests": 100,
+    "created": 5,
+    "conflicts": 95
+  },
+  "ai_failure": {
+    "overall": "Not tested",
+    "provider_faults": [
+      {
+        "kind": "503",
+        "requests": 2,
+        "draft_preserved": true,
+        "status": "waiting_provider",
+        "error_code": "provider_unavailable",
+        "elapsed_ms": 157.1
+      },
+      {
+        "kind": "timeout",
+        "requests": 2,
+        "draft_preserved": true,
+        "status": "error",
+        "error_code": "provider_timeout",
+        "elapsed_ms": 316.73
+      }
+    ],
+    "component_tests_passed": 4,
+    "live_503_manual_completion": true,
+    "live_503_patient_pdf": true
+  },
+  "browser_regression": {
+    "passed": 11,
+    "failed": 0,
+    "scope": "Chrome on Windows, UI fixtures"
+  }
+}

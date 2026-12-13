@@ -1,0 +1,57 @@
+{
+  "run_id": "p0-regression-r1",
+  "baseline_commit": "06eb8d4f04395bd724f7cd123a06be16be025eab",
+  "counts": {
+    "Pass": 30,
+    "Fail": 0,
+    "Not tested": 0
+  },
+  "by_group": {
+    "Tích hợp DentAI–Tele": {
+      "Pass": 3
+    },
+    "Quản lý lịch tư vấn": {
+      "Pass": 8
+    },
+    "Tư vấn trực tuyến": {
+      "Pass": 5
+    },
+    "AI hỗ trợ ghi chép": {
+      "Pass": 6
+    },
+    "Phiếu kết quả tư vấn": {
+      "Pass": 5
+    },
+    "Đồng bộ hệ thống": {
+      "Pass": 3
+    }
+  },
+  "new_ai_runs": false,
+  "frozen_verified": [
+    {
+      "snapshot": "dentalvoice-vi-tele-v1.0",
+      "index_sha256": "b4d0179c9d0769a08be3f7c72be57f8a5c89ab657ae729d9b7cfa95c59732084",
+      "verified_files": 279
+    },
+    {
+      "snapshot": "e1-official-001",
+      "index_sha256": "e06b364e9585605c0a989567448fe949171f14076dfc6d24cfbe323ba317563a",
+      "verified_files": 180
+    },
+    {
+      "snapshot": "scribe-official-001",
+      "index_sha256": "d6db8148f5a4e9e4cf54343f5819e74b52bcdb4ef49062402f054691d5069b7f",
+      "verified_files": 508
+    },
+    {
+      "snapshot": "adjudication-final-v1",
+      "index_sha256": "a07bfb64fc1e1490d427ead73198d7bd15448117243d6a1ba802fdf4ebff214e",
+      "verified_files": 17
+    },
+    {
+      "snapshot": "tele-functional-4.3-v1",
+      "index_sha256": "96673e9f01f3ad11d1fe80e2705be7b99d1f492e6823180b52500d6fba8fa52b",
+      "verified_files": 38
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "E2": {
+    "attempts": 187,
+    "adapter_completed": 182,
+    "http_status": {
+      "200": 182,
+      "503": 3
+    },
+    "models_reported": {
+      "gemini-3.1-flash-lite": 182,
+      "unreported": 3
+    },
+    "adapter_cancelled": 2,
+    "adapter_error_codes": {
+      "provider_unavailable": 3
+    },
+    "attempts_without_http": 2,
+    "request_retry_count": 2
+  },
+  "E3": {
+    "attempts": 194,
+    "adapter_completed": 188,
+    "http_status": {
+      "200": 188,
+      "503": 4
+    },
+    "models_reported": {
+      "gemini-3.1-flash-lite": 188,
+      "unreported": 4
+    },
+    "adapter_cancelled": 2,
+    "adapter_error_codes": {
+      "provider_unavailable": 4
+    },
+    "attempts_without_http": 2,
+    "request_retry_count": 2
+  }
+}

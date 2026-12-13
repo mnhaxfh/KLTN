@@ -1,0 +1,24 @@
+{
+  "E2": {
+    "parsed_errors": {},
+    "proposed_ops": 300,
+    "schema_issues": 0,
+    "schema_rejected_items": 0,
+    "grounding_rejected": {
+      "question_source": 63,
+      "wrong_speaker_role": 49,
+      "duplicate_item": 2
+    }
+  },
+  "E3": {
+    "parsed_errors": {},
+    "proposed_ops": 357,
+    "schema_issues": 0,
+    "schema_rejected_items": 0,
+    "grounding_rejected": {
+      "question_source": 85,
+      "wrong_speaker_role": 47,
+      "duplicate_item": 29
+    }
+  }
+}

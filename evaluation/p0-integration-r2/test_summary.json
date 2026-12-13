@@ -1,0 +1,18 @@
+{
+  "result": "Pass",
+  "counts": {
+    "Pass": 20,
+    "Fail": 0,
+    "Not tested": 0
+  },
+  "runtime_providers": [
+    "groq"
+  ],
+  "asr_segments": 12,
+  "browser_e2e": false,
+  "runtime_http_status_counts": {
+    "gemini_http=503": 5,
+    "groq_http=200": 8,
+    "groq_http=429": 2
+  }
+}

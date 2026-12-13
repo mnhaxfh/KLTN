@@ -1,0 +1,21 @@
+﻿step_id,component,action,expected,status
+01,DentAI backend,Đăng nhập người bệnh tổng hợp,Đăng nhập người bệnh tổng hợp,Pass
+02,DentAI frontend/backend,Mở kết quả phân tích ảnh tổng hợp,Mở kết quả phân tích ảnh tổng hợp,Pass
+03,DentAI / Tele,Chuyển SSO bằng ticket dùng một lần,Chuyển SSO bằng ticket dùng một lần,Pass
+04,DentAI / Tele,Đối chiếu mã ca và ảnh nguồn,Đối chiếu mã ca và ảnh nguồn,Pass
+05,Tele backend,Đăng ký lịch mới,Đăng ký lịch mới,Pass
+06,Tele backend,Xác nhận lịch theo nhánh nghiệp vụ,Xác nhận lịch theo nhánh nghiệp vụ,Pass
+07,LiveKit,Hai vai vào cùng phòng,Hai vai vào cùng phòng,Pass
+08,LiveKit,Phát đủ hai WAV và giải mã video thử ở phía nhận,Phát đủ hai WAV và giải mã video thử ở phía nhận,Pass
+09,Agent Worker,ASR gửi segment về Tele,ASR gửi segment về Tele,Pass
+10,Tele backend,Lưu transcript đúng vai,Lưu transcript đúng vai,Pass
+11,Live Scribe / Gemini,Tạo bản nháp có nội dung,Tạo bản nháp có nội dung,Fail
+12,Live Scribe,Chỉnh sửa và khóa kết luận,Chỉnh sửa và khóa kết luận,Not tested
+13,Live Scribe,Giữ nội dung khóa sau bản cập nhật hoặc finalize,Giữ nội dung khóa sau bản cập nhật hoặc finalize,Not tested
+14,Tele / Live Scribe,Kết thúc cuộc gọi và finalize thành công,Kết thúc cuộc gọi và finalize thành công,Fail
+15,Tele,Lưu nội dung phiếu bác sĩ,Lưu nội dung phiếu bác sĩ,Pass
+16,Chrome / Tele,Tạo PDF chính thức từ mẫu ứng dụng,Tạo PDF chính thức từ mẫu ứng dụng,Pass
+17,Tele / MinIO,Lưu PDF vào MinIO,Lưu PDF vào MinIO,Pass
+18,Chrome / Tele,Người bệnh mở phiếu cùng hồ sơ,Người bệnh mở phiếu cùng hồ sơ,Pass
+19,Webhook worker / DentAI,Giao sự kiện hoàn thành cho DentAI,Giao sự kiện hoàn thành cho DentAI,Pass
+20,DentAI / Tele,Đối chiếu trạng thái cuối của cùng appointment,Đối chiếu trạng thái cuối của cùng appointment,Pass

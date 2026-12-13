@@ -1,0 +1,66 @@
+{
+  "percentile": "nearest_rank",
+  "conditions": {
+    "E2": {
+      "case_elapsed_seconds": {
+        "n": 30,
+        "median": 87.568395268,
+        "p95": 151.091868398
+      },
+      "finalize_observed_seconds": {
+        "n": 30,
+        "median": 3.698092891,
+        "p95": 56.633645732
+      },
+      "first_update_observed_seconds": {
+        "n": 30,
+        "median": 14.508626805999999,
+        "p95": 99.007785626
+      },
+      "ingest_ack_seconds": {
+        "n": 245,
+        "median": 0.008332322,
+        "p95": 0.019764501
+      },
+      "provider_http_seconds": {
+        "n": 185,
+        "median": 2.169054985,
+        "p95": 22.481039053
+      },
+      "pure_model_decode": null,
+      "db_commit_to_collector": null,
+      "frontend_display": null
+    },
+    "E3": {
+      "case_elapsed_seconds": {
+        "n": 30,
+        "median": 86.823598778,
+        "p95": 159.106084183
+      },
+      "finalize_observed_seconds": {
+        "n": 30,
+        "median": 2.3719738685,
+        "p95": 85.148387371
+      },
+      "first_update_observed_seconds": {
+        "n": 30,
+        "median": 16.758190454999998,
+        "p95": 32.508612842
+      },
+      "ingest_ack_seconds": {
+        "n": 234,
+        "median": 0.008409023500000001,
+        "p95": 0.022168714
+      },
+      "provider_http_seconds": {
+        "n": 192,
+        "median": 2.0004402285,
+        "p95": 17.402468519
+      },
+      "pure_model_decode": null,
+      "db_commit_to_collector": null,
+      "frontend_display": null
+    }
+  },
+  "unmeasured_reason": "Unavailable synchronized commit, model decode and UI observations"
+}

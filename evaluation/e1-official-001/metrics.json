@@ -1,0 +1,398 @@
+{
+  "dataset": "dentalvoice-vi-tele-v1.0",
+  "run_id": "e1-official-001",
+  "dataset_source": {
+    "dataset": "YiZ0307/DentalVoice",
+    "revision": "9ec3860b3b6a762bd4ea3bbc9aa3c5b51ca73db9",
+    "file": "data/dialogues.jsonl",
+    "file_sha256": "de820628ebb9c236ae5f9e735095d3d009a20399b758e055049226f54d3c7820",
+    "url": "https://huggingface.co/datasets/YiZ0307/DentalVoice/resolve/9ec3860b3b6a762bd4ea3bbc9aa3c5b51ca73db9/data/dialogues.jsonl",
+    "paper_url": "https://aclanthology.org/2026.emnlp-main.2248/",
+    "paper_doi": "10.18653/2026.emnlp-main.2248",
+    "paper_year": 2026,
+    "authors": [
+      "Zihan Wang",
+      "Yi Zhou",
+      "Xuliang Yu",
+      "Hao WU",
+      "Qianyi Cai",
+      "Yi Cui",
+      "Minghao Yang",
+      "Hui Xiong"
+    ],
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+  },
+  "dataset_license": "CC-BY-NC-4.0",
+  "scoring_policy": "tele-scoring-1.0",
+  "micro_wer": {
+    "substitutions": 162,
+    "deletions": 334,
+    "insertions": 12,
+    "reference_units": 5216,
+    "errors": 508,
+    "rate": 0.09739263803680982
+  },
+  "micro_cer": {
+    "substitutions": 237,
+    "deletions": 1136,
+    "insertions": 55,
+    "reference_units": 17107,
+    "errors": 1428,
+    "rate": 0.08347460104050973
+  },
+  "dental_term_accuracy": {
+    "correct": 182,
+    "incorrect": 74,
+    "reference_occurrences": 256,
+    "accuracy": 0.7109375
+  },
+  "dental_lexical_term_accuracy": {
+    "correct": 164,
+    "incorrect": 62,
+    "reference_occurrences": 226,
+    "accuracy": 0.7256637168141593
+  },
+  "fdi_accuracy": {
+    "correct": 18,
+    "incorrect": 12,
+    "reference_occurrences": 30,
+    "accuracy": 0.6
+  },
+  "run_counts": {
+    "case_count": 30,
+    "completed": 30,
+    "timeout": 0,
+    "failed": 0,
+    "empty_transcript_cases": 0,
+    "cases_with_empty_role": 0,
+    "replay_attempts": 30,
+    "replayed_cases_retried": 0,
+    "segments": 234,
+    "segments_doctor": 130,
+    "segments_patient": 104,
+    "gaps": 0,
+    "collector_errors": 0,
+    "ingest_http_201": 234,
+    "ingest_http_errors": 0,
+    "worker_ingest_failed_events": 0
+  },
+  "per_case_rate_distributions": {
+    "micro_wer": {
+      "n": 30,
+      "min": 0.023255813953488372,
+      "median": 0.09419927206551411,
+      "p95": 0.1827956989247312,
+      "max": 0.1956521739130435
+    },
+    "micro_cer": {
+      "n": 30,
+      "min": 0.02146690518783542,
+      "median": 0.08245929005637972,
+      "p95": 0.17123287671232876,
+      "max": 0.17777777777777778
+    }
+  },
+  "per_role": {
+    "doctor": {
+      "micro_wer": {
+        "substitutions": 107,
+        "deletions": 198,
+        "insertions": 11,
+        "reference_units": 3225,
+        "errors": 316,
+        "rate": 0.09798449612403101
+      },
+      "micro_cer": {
+        "substitutions": 154,
+        "deletions": 675,
+        "insertions": 47,
+        "reference_units": 10657,
+        "errors": 876,
+        "rate": 0.08219949329079479
+      },
+      "dental_term_accuracy": {
+        "correct": 133,
+        "incorrect": 55,
+        "reference_occurrences": 188,
+        "accuracy": 0.7074468085106383
+      },
+      "dental_lexical_term_accuracy": {
+        "correct": 115,
+        "incorrect": 43,
+        "reference_occurrences": 158,
+        "accuracy": 0.7278481012658228
+      },
+      "fdi_accuracy": {
+        "correct": 18,
+        "incorrect": 12,
+        "reference_occurrences": 30,
+        "accuracy": 0.6
+      }
+    },
+    "patient": {
+      "micro_wer": {
+        "substitutions": 55,
+        "deletions": 136,
+        "insertions": 1,
+        "reference_units": 1991,
+        "errors": 192,
+        "rate": 0.09643395278754395
+      },
+      "micro_cer": {
+        "substitutions": 83,
+        "deletions": 461,
+        "insertions": 8,
+        "reference_units": 6450,
+        "errors": 552,
+        "rate": 0.08558139534883721
+      },
+      "dental_term_accuracy": {
+        "correct": 49,
+        "incorrect": 19,
+        "reference_occurrences": 68,
+        "accuracy": 0.7205882352941176
+      },
+      "dental_lexical_term_accuracy": {
+        "correct": 49,
+        "incorrect": 19,
+        "reference_occurrences": 68,
+        "accuracy": 0.7205882352941176
+      },
+      "fdi_accuracy": {
+        "correct": 0,
+        "incorrect": 0,
+        "reference_occurrences": 0,
+        "accuracy": null
+      }
+    }
+  },
+  "per_group": {
+    "pain": {
+      "micro_wer": {
+        "substitutions": 69,
+        "deletions": 77,
+        "insertions": 5,
+        "reference_units": 1590,
+        "errors": 151,
+        "rate": 0.0949685534591195
+      },
+      "micro_cer": {
+        "substitutions": 116,
+        "deletions": 254,
+        "insertions": 27,
+        "reference_units": 5197,
+        "errors": 397,
+        "rate": 0.07639022512988262
+      },
+      "dental_term_accuracy": {
+        "correct": 53,
+        "incorrect": 28,
+        "reference_occurrences": 81,
+        "accuracy": 0.654320987654321
+      },
+      "dental_lexical_term_accuracy": {
+        "correct": 47,
+        "incorrect": 21,
+        "reference_occurrences": 68,
+        "accuracy": 0.6911764705882353
+      },
+      "fdi_accuracy": {
+        "correct": 6,
+        "incorrect": 7,
+        "reference_occurrences": 13,
+        "accuracy": 0.46153846153846156
+      }
+    },
+    "gum": {
+      "micro_wer": {
+        "substitutions": 15,
+        "deletions": 51,
+        "insertions": 0,
+        "reference_units": 722,
+        "errors": 66,
+        "rate": 0.09141274238227147
+      },
+      "micro_cer": {
+        "substitutions": 23,
+        "deletions": 175,
+        "insertions": 2,
+        "reference_units": 2379,
+        "errors": 200,
+        "rate": 0.08406893652795293
+      },
+      "dental_term_accuracy": {
+        "correct": 22,
+        "incorrect": 5,
+        "reference_occurrences": 27,
+        "accuracy": 0.8148148148148148
+      },
+      "dental_lexical_term_accuracy": {
+        "correct": 22,
+        "incorrect": 5,
+        "reference_occurrences": 27,
+        "accuracy": 0.8148148148148148
+      },
+      "fdi_accuracy": {
+        "correct": 0,
+        "incorrect": 0,
+        "reference_occurrences": 0,
+        "accuracy": null
+      }
+    },
+    "restoration": {
+      "micro_wer": {
+        "substitutions": 42,
+        "deletions": 82,
+        "insertions": 4,
+        "reference_units": 1209,
+        "errors": 128,
+        "rate": 0.10587262200165426
+      },
+      "micro_cer": {
+        "substitutions": 57,
+        "deletions": 275,
+        "insertions": 19,
+        "reference_units": 3985,
+        "errors": 351,
+        "rate": 0.08808030112923464
+      },
+      "dental_term_accuracy": {
+        "correct": 58,
+        "incorrect": 27,
+        "reference_occurrences": 85,
+        "accuracy": 0.6823529411764706
+      },
+      "dental_lexical_term_accuracy": {
+        "correct": 56,
+        "incorrect": 22,
+        "reference_occurrences": 78,
+        "accuracy": 0.717948717948718
+      },
+      "fdi_accuracy": {
+        "correct": 2,
+        "incorrect": 5,
+        "reference_occurrences": 7,
+        "accuracy": 0.2857142857142857
+      }
+    },
+    "surgery": {
+      "micro_wer": {
+        "substitutions": 6,
+        "deletions": 40,
+        "insertions": 1,
+        "reference_units": 494,
+        "errors": 47,
+        "rate": 0.0951417004048583
+      },
+      "micro_cer": {
+        "substitutions": 7,
+        "deletions": 133,
+        "insertions": 5,
+        "reference_units": 1628,
+        "errors": 145,
+        "rate": 0.08906633906633907
+      },
+      "dental_term_accuracy": {
+        "correct": 13,
+        "incorrect": 4,
+        "reference_occurrences": 17,
+        "accuracy": 0.7647058823529411
+      },
+      "dental_lexical_term_accuracy": {
+        "correct": 12,
+        "incorrect": 4,
+        "reference_occurrences": 16,
+        "accuracy": 0.75
+      },
+      "fdi_accuracy": {
+        "correct": 1,
+        "incorrect": 0,
+        "reference_occurrences": 1,
+        "accuracy": 1.0
+      }
+    },
+    "pediatric": {
+      "micro_wer": {
+        "substitutions": 12,
+        "deletions": 41,
+        "insertions": 0,
+        "reference_units": 709,
+        "errors": 53,
+        "rate": 0.07475317348377997
+      },
+      "micro_cer": {
+        "substitutions": 19,
+        "deletions": 145,
+        "insertions": 0,
+        "reference_units": 2308,
+        "errors": 164,
+        "rate": 0.07105719237435008
+      },
+      "dental_term_accuracy": {
+        "correct": 23,
+        "incorrect": 2,
+        "reference_occurrences": 25,
+        "accuracy": 0.92
+      },
+      "dental_lexical_term_accuracy": {
+        "correct": 17,
+        "incorrect": 2,
+        "reference_occurrences": 19,
+        "accuracy": 0.8947368421052632
+      },
+      "fdi_accuracy": {
+        "correct": 6,
+        "incorrect": 0,
+        "reference_occurrences": 6,
+        "accuracy": 1.0
+      }
+    },
+    "followup": {
+      "micro_wer": {
+        "substitutions": 18,
+        "deletions": 43,
+        "insertions": 2,
+        "reference_units": 492,
+        "errors": 63,
+        "rate": 0.12804878048780488
+      },
+      "micro_cer": {
+        "substitutions": 15,
+        "deletions": 154,
+        "insertions": 2,
+        "reference_units": 1610,
+        "errors": 171,
+        "rate": 0.1062111801242236
+      },
+      "dental_term_accuracy": {
+        "correct": 13,
+        "incorrect": 8,
+        "reference_occurrences": 21,
+        "accuracy": 0.6190476190476191
+      },
+      "dental_lexical_term_accuracy": {
+        "correct": 10,
+        "incorrect": 8,
+        "reference_occurrences": 18,
+        "accuracy": 0.5555555555555556
+      },
+      "fdi_accuracy": {
+        "correct": 3,
+        "incorrect": 0,
+        "reference_occurrences": 3,
+        "accuracy": 1.0
+      }
+    }
+  },
+  "group_case_counts": {
+    "pain": 7,
+    "gum": 5,
+    "restoration": 5,
+    "surgery": 4,
+    "pediatric": 4,
+    "followup": 5
+  },
+  "hypotheses_sha256": "25feaf67e21b987ca07db2434444a43ecb846c591a5da02dc508eebba8787302",
+  "reference_manifest_sha256": "b4d0179c9d0769a08be3f7c72be57f8a5c89ab657ae729d9b7cfa95c59732084"
+}
