@@ -1,0 +1,4 @@
+# Preserve evidence checksums across checkout platforms.
+evaluation/** -text
+docs/thesis/** -text
+docs/thesis/*.pdf binary

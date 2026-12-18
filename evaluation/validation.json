@@ -1,0 +1,61 @@
+{
+  "offline_run_against_original_frozen_inputs": {
+    "e1": {
+      "micro_wer": {
+        "substitutions": 162,
+        "deletions": 334,
+        "insertions": 12,
+        "reference_units": 5216,
+        "errors": 508,
+        "rate": 0.09739263803680982
+      },
+      "micro_cer": {
+        "substitutions": 237,
+        "deletions": 1136,
+        "insertions": 55,
+        "reference_units": 17107,
+        "errors": 1428,
+        "rate": 0.08347460104050973
+      },
+      "dental_term_accuracy": {
+        "correct": 182,
+        "reference_occurrences": 256,
+        "accuracy": 0.7109375
+      },
+      "fdi_accuracy": {
+        "correct": 18,
+        "reference_occurrences": 30,
+        "accuracy": 0.6
+      }
+    },
+    "soap": {
+      "e2": {
+        "tp": 212,
+        "fp": 34,
+        "fn": 154,
+        "precision": 0.8617886178861789,
+        "recall": 0.5792349726775956,
+        "f1": 0.6928104575163399
+      },
+      "e3": {
+        "tp": 203,
+        "fp": 46,
+        "fn": 163,
+        "precision": 0.8152610441767069,
+        "recall": 0.5546448087431693,
+        "f1": 0.6601626016260163
+      }
+    },
+    "status": "matches archived scoring for published primary metrics"
+  },
+  "scoring_unit_tests": {
+    "passed": 26,
+    "failures": 0
+  },
+  "fdi_span_adapter_tests": {
+    "passed": 4,
+    "failures": 0
+  },
+  "compose_validation": "docker compose config --no-env-resolution --quiet",
+  "inference_runs": 0
+}

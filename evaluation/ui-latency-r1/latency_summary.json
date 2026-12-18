@@ -1,0 +1,64 @@
+{
+  "totals": {
+    "cases_planned": 5,
+    "cases_completed": 5,
+    "cases_with_valid_clock": 5,
+    "cases_with_commits": 5,
+    "cases_with_e2e": 5,
+    "segments_planned": 38,
+    "segments_persisted": 38,
+    "linked_segments": 16,
+    "unmeasurable_segments": 0,
+    "segment_statuses": {
+      "no_content_update": 22,
+      "linked_measurable": 16
+    },
+    "draft_content_updates": 15,
+    "dom_transitions": 15,
+    "provider_attempts": 29,
+    "provider_http_codes": {
+      "200": 28,
+      "429": 1
+    },
+    "provider_errors": 1,
+    "provider_timeouts": 0
+  },
+  "models": [
+    "openai/gpt-oss-120b"
+  ],
+  "providers": [
+    "groq"
+  ],
+  "threshold": null,
+  "p95_method": "nearest_rank; descriptive for small n",
+  "aggs": {
+    "backend_ms": {
+      "n": 15,
+      "min_ms": 2179.669,
+      "median_ms": 2675.187,
+      "p95_ms": 3723.765,
+      "max_ms": 3723.765
+    },
+    "display_ms": {
+      "n": 15,
+      "min_ms": 333.45,
+      "median_ms": 1302.991,
+      "p95_ms": 1855.184,
+      "max_ms": 1855.184
+    },
+    "end_to_end_ms": {
+      "n": 15,
+      "min_ms": 2976.776,
+      "median_ms": 4087.321,
+      "p95_ms": 5484.642,
+      "max_ms": 5484.642
+    },
+    "llm_ms": {
+      "n": 15,
+      "min_ms": 1093.952,
+      "median_ms": 1608.368,
+      "p95_ms": 2613.711,
+      "max_ms": 2613.711
+    }
+  }
+}

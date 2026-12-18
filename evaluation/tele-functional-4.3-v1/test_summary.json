@@ -1,0 +1,41 @@
+{
+  "revision": "tele-functional-4.3-v1",
+  "total_business_cases": 30,
+  "status_counts": {
+    "Pass": 29,
+    "Fail": 1,
+    "Not tested": 0
+  },
+  "by_group": {
+    "Tích hợp DentAI–Tele": {
+      "Pass": 3,
+      "Fail": 0,
+      "Not tested": 0
+    },
+    "Quản lý lịch tư vấn": {
+      "Pass": 8,
+      "Fail": 0,
+      "Not tested": 0
+    },
+    "Tư vấn trực tuyến": {
+      "Pass": 5,
+      "Fail": 0,
+      "Not tested": 0
+    },
+    "AI hỗ trợ ghi chép": {
+      "Pass": 6,
+      "Fail": 0,
+      "Not tested": 0
+    },
+    "Phiếu kết quả tư vấn": {
+      "Pass": 4,
+      "Fail": 1,
+      "Not tested": 0
+    },
+    "Đồng bộ hệ thống": {
+      "Pass": 3,
+      "Fail": 0,
+      "Not tested": 0
+    }
+  }
+}

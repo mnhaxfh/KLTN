@@ -1,0 +1,602 @@
+{
+  "scoring_policy": "tele-scoring-1.0",
+  "by_condition": {
+    "e2": {
+      "reference_content": {
+        "tp": 212,
+        "fp": 34,
+        "fn": 154,
+        "precision": {
+          "numerator": 212,
+          "denominator": 246,
+          "value": 0.8617886178861789
+        },
+        "recall": {
+          "numerator": 212,
+          "denominator": 366,
+          "value": 0.5792349726775956
+        },
+        "f1": {
+          "numerator": 424,
+          "denominator": 612,
+          "value": 0.6928104575163399
+        }
+      },
+      "reference_recall_breakdown": {
+        "required": {
+          "numerator": 206,
+          "denominator": 298,
+          "value": 0.6912751677852349
+        },
+        "supplemental_eligible": {
+          "numerator": 5,
+          "denominator": 53,
+          "value": 0.09433962264150944
+        },
+        "supplemental_outside_role": {
+          "numerator": 1,
+          "denominator": 15,
+          "value": 0.06666666666666667
+        },
+        "tele_eligible": {
+          "numerator": 211,
+          "denominator": 351,
+          "value": 0.6011396011396012
+        }
+      },
+      "unsupported_rate": {
+        "numerator": 4,
+        "denominator": 246,
+        "value": 0.016260162601626018
+      },
+      "distorted_rate": {
+        "numerator": 27,
+        "denominator": 246,
+        "value": 0.10975609756097561
+      },
+      "supported_content_rate": {
+        "numerator": 215,
+        "denominator": 246,
+        "value": 0.8739837398373984
+      },
+      "supported_unlabeled_rate": {
+        "numerator": 3,
+        "denominator": 246,
+        "value": 0.012195121951219513
+      },
+      "field_accuracy": {
+        "numerator": 188,
+        "denominator": 212,
+        "value": 0.8867924528301887
+      },
+      "by_soap_group": {
+        "S": {
+          "tp": 124,
+          "fp": 10,
+          "fn": 54,
+          "precision": {
+            "numerator": 124,
+            "denominator": 134,
+            "value": 0.9253731343283582
+          },
+          "recall": {
+            "numerator": 124,
+            "denominator": 178,
+            "value": 0.6966292134831461
+          },
+          "f1": {
+            "numerator": 248,
+            "denominator": 312,
+            "value": 0.7948717948717948
+          }
+        },
+        "O": {
+          "tp": 10,
+          "fp": 12,
+          "fn": 2,
+          "precision": {
+            "numerator": 10,
+            "denominator": 22,
+            "value": 0.45454545454545453
+          },
+          "recall": {
+            "numerator": 10,
+            "denominator": 12,
+            "value": 0.8333333333333334
+          },
+          "f1": {
+            "numerator": 20,
+            "denominator": 34,
+            "value": 0.5882352941176471
+          }
+        },
+        "A": {
+          "tp": 4,
+          "fp": 11,
+          "fn": 17,
+          "precision": {
+            "numerator": 4,
+            "denominator": 15,
+            "value": 0.26666666666666666
+          },
+          "recall": {
+            "numerator": 4,
+            "denominator": 21,
+            "value": 0.19047619047619047
+          },
+          "f1": {
+            "numerator": 8,
+            "denominator": 36,
+            "value": 0.2222222222222222
+          }
+        },
+        "P": {
+          "tp": 56,
+          "fp": 7,
+          "fn": 99,
+          "precision": {
+            "numerator": 56,
+            "denominator": 63,
+            "value": 0.8888888888888888
+          },
+          "recall": {
+            "numerator": 56,
+            "denominator": 155,
+            "value": 0.36129032258064514
+          },
+          "f1": {
+            "numerator": 112,
+            "denominator": 218,
+            "value": 0.5137614678899083
+          }
+        },
+        "K": {
+          "tp": 0,
+          "fp": 12,
+          "fn": 0,
+          "precision": {
+            "numerator": 0,
+            "denominator": 12,
+            "value": 0.0
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "f1": {
+            "numerator": 0,
+            "denominator": 12,
+            "value": 0.0
+          }
+        }
+      },
+      "by_tele_field": {
+        "trieu_chung": {
+          "tp": 70,
+          "fp": 5,
+          "fn": 45,
+          "precision": {
+            "numerator": 70,
+            "denominator": 75,
+            "value": 0.9333333333333333
+          },
+          "recall": {
+            "numerator": 70,
+            "denominator": 115,
+            "value": 0.6086956521739131
+          },
+          "f1": {
+            "numerator": 140,
+            "denominator": 190,
+            "value": 0.7368421052631579
+          }
+        },
+        "tien_su": {
+          "tp": 48,
+          "fp": 11,
+          "fn": 15,
+          "precision": {
+            "numerator": 48,
+            "denominator": 59,
+            "value": 0.8135593220338984
+          },
+          "recall": {
+            "numerator": 48,
+            "denominator": 63,
+            "value": 0.7619047619047619
+          },
+          "f1": {
+            "numerator": 96,
+            "denominator": 122,
+            "value": 0.7868852459016393
+          }
+        },
+        "kham_lam_sang": {
+          "tp": 10,
+          "fp": 12,
+          "fn": 2,
+          "precision": {
+            "numerator": 10,
+            "denominator": 22,
+            "value": 0.45454545454545453
+          },
+          "recall": {
+            "numerator": 10,
+            "denominator": 12,
+            "value": 0.8333333333333334
+          },
+          "f1": {
+            "numerator": 20,
+            "denominator": 34,
+            "value": 0.5882352941176471
+          }
+        },
+        "chan_doan_so_bo": {
+          "tp": 4,
+          "fp": 11,
+          "fn": 17,
+          "precision": {
+            "numerator": 4,
+            "denominator": 15,
+            "value": 0.26666666666666666
+          },
+          "recall": {
+            "numerator": 4,
+            "denominator": 21,
+            "value": 0.19047619047619047
+          },
+          "f1": {
+            "numerator": 8,
+            "denominator": 36,
+            "value": 0.2222222222222222
+          }
+        },
+        "huong_dieu_tri": {
+          "tp": 56,
+          "fp": 7,
+          "fn": 99,
+          "precision": {
+            "numerator": 56,
+            "denominator": 63,
+            "value": 0.8888888888888888
+          },
+          "recall": {
+            "numerator": 56,
+            "denominator": 155,
+            "value": 0.36129032258064514
+          },
+          "f1": {
+            "numerator": 112,
+            "denominator": 218,
+            "value": 0.5137614678899083
+          }
+        },
+        "ket_luan": {
+          "tp": 0,
+          "fp": 12,
+          "fn": 0,
+          "precision": {
+            "numerator": 0,
+            "denominator": 12,
+            "value": 0.0
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "f1": {
+            "numerator": 0,
+            "denominator": 12,
+            "value": 0.0
+          }
+        }
+      }
+    },
+    "e3": {
+      "reference_content": {
+        "tp": 203,
+        "fp": 46,
+        "fn": 163,
+        "precision": {
+          "numerator": 203,
+          "denominator": 249,
+          "value": 0.8152610441767069
+        },
+        "recall": {
+          "numerator": 203,
+          "denominator": 366,
+          "value": 0.5546448087431693
+        },
+        "f1": {
+          "numerator": 406,
+          "denominator": 615,
+          "value": 0.6601626016260163
+        }
+      },
+      "reference_recall_breakdown": {
+        "required": {
+          "numerator": 197,
+          "denominator": 298,
+          "value": 0.6610738255033557
+        },
+        "supplemental_eligible": {
+          "numerator": 6,
+          "denominator": 53,
+          "value": 0.11320754716981132
+        },
+        "supplemental_outside_role": {
+          "numerator": 0,
+          "denominator": 15,
+          "value": 0.0
+        },
+        "tele_eligible": {
+          "numerator": 203,
+          "denominator": 351,
+          "value": 0.5783475783475783
+        }
+      },
+      "unsupported_rate": {
+        "numerator": 6,
+        "denominator": 249,
+        "value": 0.024096385542168676
+      },
+      "distorted_rate": {
+        "numerator": 39,
+        "denominator": 249,
+        "value": 0.1566265060240964
+      },
+      "supported_content_rate": {
+        "numerator": 204,
+        "denominator": 249,
+        "value": 0.8192771084337349
+      },
+      "supported_unlabeled_rate": {
+        "numerator": 1,
+        "denominator": 249,
+        "value": 0.004016064257028112
+      },
+      "field_accuracy": {
+        "numerator": 183,
+        "denominator": 203,
+        "value": 0.9014778325123153
+      },
+      "by_soap_group": {
+        "S": {
+          "tp": 116,
+          "fp": 21,
+          "fn": 62,
+          "precision": {
+            "numerator": 116,
+            "denominator": 137,
+            "value": 0.8467153284671532
+          },
+          "recall": {
+            "numerator": 116,
+            "denominator": 178,
+            "value": 0.651685393258427
+          },
+          "f1": {
+            "numerator": 232,
+            "denominator": 315,
+            "value": 0.7365079365079366
+          }
+        },
+        "O": {
+          "tp": 9,
+          "fp": 7,
+          "fn": 3,
+          "precision": {
+            "numerator": 9,
+            "denominator": 16,
+            "value": 0.5625
+          },
+          "recall": {
+            "numerator": 9,
+            "denominator": 12,
+            "value": 0.75
+          },
+          "f1": {
+            "numerator": 18,
+            "denominator": 28,
+            "value": 0.6428571428571429
+          }
+        },
+        "A": {
+          "tp": 3,
+          "fp": 11,
+          "fn": 18,
+          "precision": {
+            "numerator": 3,
+            "denominator": 14,
+            "value": 0.21428571428571427
+          },
+          "recall": {
+            "numerator": 3,
+            "denominator": 21,
+            "value": 0.14285714285714285
+          },
+          "f1": {
+            "numerator": 6,
+            "denominator": 35,
+            "value": 0.17142857142857143
+          }
+        },
+        "P": {
+          "tp": 60,
+          "fp": 7,
+          "fn": 95,
+          "precision": {
+            "numerator": 60,
+            "denominator": 67,
+            "value": 0.8955223880597015
+          },
+          "recall": {
+            "numerator": 60,
+            "denominator": 155,
+            "value": 0.3870967741935484
+          },
+          "f1": {
+            "numerator": 120,
+            "denominator": 222,
+            "value": 0.5405405405405406
+          }
+        },
+        "K": {
+          "tp": 0,
+          "fp": 15,
+          "fn": 0,
+          "precision": {
+            "numerator": 0,
+            "denominator": 15,
+            "value": 0.0
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "f1": {
+            "numerator": 0,
+            "denominator": 15,
+            "value": 0.0
+          }
+        }
+      },
+      "by_tele_field": {
+        "trieu_chung": {
+          "tp": 66,
+          "fp": 17,
+          "fn": 49,
+          "precision": {
+            "numerator": 66,
+            "denominator": 83,
+            "value": 0.7951807228915663
+          },
+          "recall": {
+            "numerator": 66,
+            "denominator": 115,
+            "value": 0.5739130434782609
+          },
+          "f1": {
+            "numerator": 132,
+            "denominator": 198,
+            "value": 0.6666666666666666
+          }
+        },
+        "tien_su": {
+          "tp": 45,
+          "fp": 9,
+          "fn": 18,
+          "precision": {
+            "numerator": 45,
+            "denominator": 54,
+            "value": 0.8333333333333334
+          },
+          "recall": {
+            "numerator": 45,
+            "denominator": 63,
+            "value": 0.7142857142857143
+          },
+          "f1": {
+            "numerator": 90,
+            "denominator": 117,
+            "value": 0.7692307692307693
+          }
+        },
+        "kham_lam_sang": {
+          "tp": 9,
+          "fp": 7,
+          "fn": 3,
+          "precision": {
+            "numerator": 9,
+            "denominator": 16,
+            "value": 0.5625
+          },
+          "recall": {
+            "numerator": 9,
+            "denominator": 12,
+            "value": 0.75
+          },
+          "f1": {
+            "numerator": 18,
+            "denominator": 28,
+            "value": 0.6428571428571429
+          }
+        },
+        "chan_doan_so_bo": {
+          "tp": 3,
+          "fp": 11,
+          "fn": 18,
+          "precision": {
+            "numerator": 3,
+            "denominator": 14,
+            "value": 0.21428571428571427
+          },
+          "recall": {
+            "numerator": 3,
+            "denominator": 21,
+            "value": 0.14285714285714285
+          },
+          "f1": {
+            "numerator": 6,
+            "denominator": 35,
+            "value": 0.17142857142857143
+          }
+        },
+        "huong_dieu_tri": {
+          "tp": 60,
+          "fp": 7,
+          "fn": 95,
+          "precision": {
+            "numerator": 60,
+            "denominator": 67,
+            "value": 0.8955223880597015
+          },
+          "recall": {
+            "numerator": 60,
+            "denominator": 155,
+            "value": 0.3870967741935484
+          },
+          "f1": {
+            "numerator": 120,
+            "denominator": 222,
+            "value": 0.5405405405405406
+          }
+        },
+        "ket_luan": {
+          "tp": 0,
+          "fp": 15,
+          "fn": 0,
+          "precision": {
+            "numerator": 0,
+            "denominator": 15,
+            "value": 0.0
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "f1": {
+            "numerator": 0,
+            "denominator": 15,
+            "value": 0.0
+          }
+        }
+      }
+    }
+  },
+  "paired_fact_counts": {
+    "11": 175,
+    "00": 126,
+    "01": 28,
+    "10": 37
+  },
+  "e3_count_delta_vs_intake_v3": {
+    "tp": -2,
+    "fp": 2,
+    "fn": 2
+  }
+}
